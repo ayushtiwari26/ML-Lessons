@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8: Tools, Frameworks & Infrastructure — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a class="active" href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 08</div>
+  <h1>Tools, Frameworks & Infrastructure</h1>
+  <p class="ch-subtitle">The complete toolkit — Python ecosystem, deep learning frameworks, MLOps, cloud platforms, and everything you need to build, train, and deploy AI systems.</p>
+</div>
+
+<div class="content">
+
+<h2>The AI/ML Tech Stack</h2>
+
+<div class="ascii-diagram">
+<pre>
+  ┌──────────────────────────────────────────────────────────┐
+  │                    APPLICATIONS                          │
+  │  Chatbots · Recommenders · Vision Apps · Forecasting     │
+  ├──────────────────────────────────────────────────────────┤
+  │                    ML FRAMEWORKS                         │
+  │  PyTorch · TensorFlow · JAX · scikit-learn · HuggingFace │
+  ├──────────────────────────────────────────────────────────┤
+  │                    MLOps & INFRA                          │
+  │  MLflow · W&B · DVC · Airflow · Docker · Kubernetes      │
+  ├──────────────────────────────────────────────────────────┤
+  │                    COMPUTE                               │
+  │  NVIDIA GPUs · TPUs · Cloud (AWS/GCP/Azure)              │
+  ├──────────────────────────────────────────────────────────┤
+  │                    DATA LAYER                            │
+  │  Pandas · PostgreSQL · Spark · S3 · Vector DBs           │
+  ├──────────────────────────────────────────────────────────┤
+  │                    LANGUAGE: Python                       │
+  └──────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<h2>Python — The Language of AI</h2>
+
+<div class="callout note">
+  <div class="callout-title">🐍 Why Python?</div>
+  <p><strong>95%+ of ML is done in Python.</strong> Not because it's the fastest language, but because: (1) fastest to write and read, (2) richest ecosystem of libraries, (3) excellent C/C++ interop for performance-critical code (NumPy, PyTorch are C++ under the hood).</p>
+</div>
+
+<h3>Essential Python Libraries</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Library</th><th>Purpose</th><th>Install</th><th>Must Learn?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NumPy</strong></td><td>Numerical computing, arrays</td><td><code>pip install numpy</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>Pandas</strong></td><td>Data manipulation, DataFrames</td><td><code>pip install pandas</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>Matplotlib</strong></td><td>Data visualization, plotting</td><td><code>pip install matplotlib</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>scikit-learn</strong></td><td>Classical ML algorithms</td><td><code>pip install scikit-learn</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>PyTorch</strong></td><td>Deep learning framework</td><td><code>pip install torch</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>HuggingFace</strong></td><td>Pre-trained models & datasets</td><td><code>pip install transformers</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>Jupyter</strong></td><td>Interactive notebooks</td><td><code>pip install jupyterlab</code></td><td>✅ Essential</td></tr>
+      <tr><td><strong>Seaborn</strong></td><td>Statistical visualization</td><td><code>pip install seaborn</code></td><td>Very useful</td></tr>
+      <tr><td><strong>XGBoost</strong></td><td>Gradient boosting</td><td><code>pip install xgboost</code></td><td>Very useful</td></tr>
+      <tr><td><strong>LangChain</strong></td><td>LLM application framework</td><td><code>pip install langchain</code></td><td>For LLM apps</td></tr>
+      <tr><td><strong>OpenCV</strong></td><td>Computer vision utilities</td><td><code>pip install opencv-python</code></td><td>For CV projects</td></tr>
+      <tr><td><strong>FastAPI</strong></td><td>ML model serving APIs</td><td><code>pip install fastapi</code></td><td>For deployment</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Bash — AI/ML Environment Setup</div>
+<pre><code><span class="cm"># Create isolated environment</span>
+python -m venv ml-env
+source ml-env/bin/activate  <span class="cm"># On Mac/Linux</span>
+
+<span class="cm"># Install core stack</span>
+pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+
+<span class="cm"># Install deep learning (with GPU support)</span>
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+<span class="cm"># Install NLP/LLM tools</span>
+pip install transformers datasets sentence-transformers langchain openai
+
+<span class="cm"># Install MLOps tools</span>
+pip install mlflow wandb fastapi uvicorn
+
+<span class="cm"># Verify GPU</span>
+python -c "import torch; print(f'GPU available: {torch.cuda.is_available()}')"</code></pre>
+</div>
+
+<h2>Deep Learning Frameworks — PyTorch vs. TensorFlow</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Feature</th><th>PyTorch</th><th>TensorFlow</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Creator</strong></td><td>Meta (Facebook)</td><td>Google</td></tr>
+      <tr><td><strong>Execution</strong></td><td>Eager (imperative) by default</td><td>Graph-based (can use eager)</td></tr>
+      <tr><td><strong>Debugging</strong></td><td>Easy (standard Python debugger)</td><td>Harder (graph mode)</td></tr>
+      <tr><td><strong>Research</strong></td><td>⭐ Dominant (80%+ of papers)</td><td>Still used but declining</td></tr>
+      <tr><td><strong>Production</strong></td><td>Growing (TorchServe, ONNX)</td><td>Mature (TF Serving, TFLite)</td></tr>
+      <tr><td><strong>Mobile/Edge</strong></td><td>PyTorch Mobile (newer)</td><td>TFLite (more mature)</td></tr>
+      <tr><td><strong>Learning curve</strong></td><td>Easier (Pythonic)</td><td>Steeper (more abstractions)</td></tr>
+      <tr><td><strong>Recommendation</strong></td><td>⭐ <strong>Start here in 2024+</strong></td><td>Legacy projects, mobile</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — PyTorch Training Loop (The Pattern You'll Use 1000 Times)</div>
+<pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">from</span> torch.utils.data <span class="kw">import</span> DataLoader, TensorDataset
+
+<span class="cm"># 1. Define Model</span>
+<span class="kw">class</span> <span class="cls">MyModel</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(<span class="num">10</span>, <span class="num">64</span>), nn.ReLU(), nn.Dropout(<span class="num">0.3</span>),
+            nn.Linear(<span class="num">64</span>, <span class="num">32</span>), nn.ReLU(),
+            nn.Linear(<span class="num">32</span>, <span class="num">1</span>)
+        )
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="kw">return</span> self.net(x)
+
+<span class="cm"># 2. Setup</span>
+model = MyModel()
+optimizer = torch.optim.Adam(model.parameters(), lr=<span class="num">1e-3</span>)
+criterion = nn.MSELoss()
+
+<span class="cm"># 3. Fake data for demo</span>
+X = torch.randn(<span class="num">1000</span>, <span class="num">10</span>)
+y = torch.randn(<span class="num">1000</span>, <span class="num">1</span>)
+loader = DataLoader(TensorDataset(X, y), batch_size=<span class="num">32</span>, shuffle=<span class="kw">True</span>)
+
+<span class="cm"># 4. Training Loop — MEMORIZE THIS PATTERN</span>
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    model.train()
+    total_loss = <span class="num">0</span>
+    <span class="kw">for</span> batch_X, batch_y <span class="kw">in</span> loader:
+        optimizer.zero_grad()            <span class="cm"># Clear old gradients</span>
+        predictions = model(batch_X)      <span class="cm"># Forward pass</span>
+        loss = criterion(predictions, batch_y)  <span class="cm"># Compute loss</span>
+        loss.backward()                   <span class="cm"># Backpropagation</span>
+        optimizer.step()                  <span class="cm"># Update weights</span>
+        total_loss += loss.item()
+    <span class="fn">print</span>(<span class="str">f"Epoch {epoch}: Loss = {total_loss/len(loader):.4f}"</span>)</code></pre>
+</div>
+
+<h2>HuggingFace — The GitHub of AI Models</h2>
+
+<div class="callout important">
+  <div class="callout-title">🤗 The Most Important Platform in AI</div>
+  <p>HuggingFace hosts 500,000+ pre-trained models, 100,000+ datasets, and provides the <code>transformers</code> library used by virtually every NLP project. It's where you find models, not where you train them from scratch.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — HuggingFace Pipeline (Easiest Way to Use AI)</div>
+<pre><code><span class="kw">from</span> transformers <span class="kw">import</span> pipeline
+
+<span class="cm"># Sentiment analysis (2 lines!)</span>
+classifier = pipeline(<span class="str">"sentiment-analysis"</span>)
+result = classifier(<span class="str">"I love this product, it's amazing!"</span>)
+<span class="fn">print</span>(result)  <span class="cm"># [{'label': 'POSITIVE', 'score': 0.9998}]</span>
+
+<span class="cm"># Text generation</span>
+generator = pipeline(<span class="str">"text-generation"</span>, model=<span class="str">"gpt2"</span>)
+text = generator(<span class="str">"The future of AI is"</span>, max_length=<span class="num">50</span>)
+
+<span class="cm"># Zero-shot classification (no training needed!)</span>
+classifier = pipeline(<span class="str">"zero-shot-classification"</span>)
+result = classifier(
+    <span class="str">"The stock market crashed 500 points today"</span>,
+    candidate_labels=[<span class="str">"finance"</span>, <span class="str">"sports"</span>, <span class="str">"technology"</span>, <span class="str">"politics"</span>]
+)
+<span class="fn">print</span>(result[<span class="str">"labels"</span>][<span class="num">0</span>])  <span class="cm"># "finance" (score: 0.94)</span>
+
+<span class="cm"># Summarization</span>
+summarizer = pipeline(<span class="str">"summarization"</span>)
+summary = summarizer(long_article_text, max_length=<span class="num">130</span>)
+
+<span class="cm"># Image classification</span>
+img_classifier = pipeline(<span class="str">"image-classification"</span>)
+result = img_classifier(<span class="str">"cat.jpg"</span>)</code></pre>
+</div>
+
+<h2>MLOps — From Notebook to Production</h2>
+
+<div class="callout warn">
+  <div class="callout-title">⚠️ The Reality Check</div>
+  <p>85% of ML projects never make it to production. The gap between "it works in Jupyter" and "it runs reliably in production" is where most projects die. MLOps bridges this gap.</p>
+</div>
+
+<h3>MLOps Tools Ecosystem</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Category</th><th>Tools</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Experiment Tracking</strong></td><td>MLflow, Weights & Biases, Neptune</td><td>Track hyperparameters, metrics, artifacts</td></tr>
+      <tr><td><strong>Data Versioning</strong></td><td>DVC, LakeFS</td><td>Version control for datasets</td></tr>
+      <tr><td><strong>Model Serving</strong></td><td>FastAPI, TorchServe, TF Serving, Triton</td><td>Serve predictions via API</td></tr>
+      <tr><td><strong>Pipeline Orchestration</strong></td><td>Airflow, Kubeflow, Prefect</td><td>Automate training pipelines</td></tr>
+      <tr><td><strong>Feature Store</strong></td><td>Feast, Tecton</td><td>Manage and serve ML features</td></tr>
+      <tr><td><strong>Model Registry</strong></td><td>MLflow, Vertex AI, SageMaker</td><td>Version and deploy models</td></tr>
+      <tr><td><strong>Monitoring</strong></td><td>Evidently, WhyLabs, Grafana</td><td>Detect model drift, data quality</td></tr>
+      <tr><td><strong>Containerization</strong></td><td>Docker, Kubernetes</td><td>Reproducible, scalable deployment</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Model Serving with FastAPI</div>
+<pre><code><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel
+<span class="kw">import</span> pickle
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+app = FastAPI()
+
+<span class="cm"># Load pre-trained model</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"model.pkl"</span>, <span class="str">"rb"</span>) <span class="kw">as</span> f:
+    model = pickle.load(f)
+
+<span class="kw">class</span> <span class="cls">PredictionInput</span>(BaseModel):
+    features: list[float]
+
+@app.post(<span class="str">"/predict"</span>)
+<span class="kw">def</span> <span class="fn">predict</span>(data: PredictionInput):
+    X = np.array(data.features).reshape(<span class="num">1</span>, -<span class="num">1</span>)
+    prediction = model.predict(X)[<span class="num">0</span>]
+    <span class="kw">return</span> {<span class="str">"prediction"</span>: <span class="fn">float</span>(prediction)}
+
+<span class="cm"># Run: uvicorn app:app --reload</span>
+<span class="cm"># Test: curl -X POST http://localhost:8000/predict \</span>
+<span class="cm">#   -H "Content-Type: application/json" \</span>
+<span class="cm">#   -d '{"features": [1.5, 2.3, 0.8, 4.1]}'</span></code></pre>
+</div>
+
+<h2>Cloud AI Platforms</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>AWS (SageMaker)</h4>
+    <p>Largest market share. Full ML lifecycle. EC2 GPU instances. S3 for data. Bedrock for LLM APIs.</p>
+    <p><strong>Best for:</strong> Enterprise, existing AWS users</p>
+  </div>
+  <div class="card">
+    <h4>Google Cloud (Vertex AI)</h4>
+    <p>Best TPU access. Strong NLP/vision APIs. BigQuery integration. Gemini API.</p>
+    <p><strong>Best for:</strong> Research, Google ecosystem</p>
+  </div>
+  <div class="card">
+    <h4>Azure (Azure ML)</h4>
+    <p>OpenAI partnership (exclusive GPT-4 API). Enterprise integration. Cognitive Services.</p>
+    <p><strong>Best for:</strong> Enterprise, Microsoft shops, GPT-4 access</p>
+  </div>
+  <div class="card">
+    <h4>Lambda Labs / RunPod</h4>
+    <p>Specialized GPU cloud for training. Cheaper than big 3 for pure GPU compute. On-demand A100/H100.</p>
+    <p><strong>Best for:</strong> Training large models, budget-conscious</p>
+  </div>
+</div>
+
+<h2>Hardware for AI</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hardware</th><th>Cost (Approx)</th><th>VRAM</th><th>Use Case</th></tr></thead>
+    <tbody>
+      <tr><td>MacBook M3 Pro</td><td>$2,000–$3,000</td><td>18–36GB unified</td><td>Learning, small models, inference</td></tr>
+      <tr><td>NVIDIA RTX 4090</td><td>$1,600</td><td>24GB</td><td>Training medium models, inference</td></tr>
+      <tr><td>NVIDIA A100 (Cloud)</td><td>$2–4/hr</td><td>40/80GB</td><td>Training large models</td></tr>
+      <tr><td>NVIDIA H100 (Cloud)</td><td>$4–8/hr</td><td>80GB</td><td>Training LLMs, fastest available</td></tr>
+      <tr><td>Google TPU v4</td><td>$3–5/hr</td><td>32GB HBM</td><td>JAX/TF training at scale</td></tr>
+      <tr><td>Google Colab Free</td><td>Free</td><td>15GB (T4)</td><td>Learning, small experiments</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Getting Started Without Spending</div>
+  <ul>
+    <li><strong>Google Colab</strong> — Free GPU (T4, sometimes A100). Perfect for learning.</li>
+    <li><strong>Kaggle Notebooks</strong> — Free GPU (30 hrs/week). Great community + datasets.</li>
+    <li><strong>HuggingFace Spaces</strong> — Free hosting for ML demos (Gradio/Streamlit).</li>
+    <li><strong>Your laptop</strong> — Fine for scikit-learn, small PyTorch models, LLM API calls.</li>
+  </ul>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 8 — Key Takeaways</h4>
+  <ul>
+    <li><strong>Python is the language of AI</strong> — learn it well. NumPy, Pandas, scikit-learn, PyTorch are essential.</li>
+    <li><strong>PyTorch is the framework to learn in 2024+</strong> — dominant in research, growing in production.</li>
+    <li><strong>HuggingFace is the GitHub of AI</strong> — 500K+ models, 100K+ datasets, incredibly useful.</li>
+    <li><strong>MLOps matters</strong> — 85% of ML projects fail in deployment. Learn MLflow, FastAPI, Docker.</li>
+    <li><strong>Start free</strong> — Google Colab + Kaggle give you free GPUs. No excuse not to practice.</li>
+    <li>Cloud platforms (AWS/GCP/Azure) for production; specialized GPU cloud for training.</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch07-computer-vision.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">Computer Vision</span>
+  </a>
+  <a class="next" href="ch09-learning-roadmap.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">Your Learning Roadmap</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 8 of 12</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6: NLP & Large Language Models — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a class="active" href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 06</div>
+  <h1>NLP & Large Language Models</h1>
+  <p class="ch-subtitle">From word embeddings to ChatGPT — how machines understand, generate, and reason with human language. The technology that's reshaping every industry.</p>
+</div>
+
+<div class="content">
+
+<h2>How Computers Understand Language</h2>
+
+<p>Computers only understand numbers. So the fundamental challenge of NLP is: <strong>how do you represent words as numbers in a way that captures meaning?</strong></p>
+
+<h3>Evolution of Text Representation</h3>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <h4>Era 1: Bag of Words (2000s)</h4>
+    <p>Count word frequency. "The cat sat on the mat" → {"the": 2, "cat": 1, "sat": 1, ...}. Fast but loses all word order and meaning.</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Era 2: TF-IDF (2000s)</h4>
+    <p>Bag of words + downweight common words. "the" appears everywhere (low value). "quantum" appears rarely (high value). Better for search/retrieval.</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Era 3: Word Embeddings (2013)</h4>
+    <p>Word2Vec, GloVe: Each word becomes a dense vector (e.g., 300 dimensions). Similar words have similar vectors. "king - man + woman ≈ queen".</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Era 4: Contextual Embeddings (2018)</h4>
+    <p>BERT, ELMo: Same word gets DIFFERENT vectors based on context. "bank" in "river bank" ≠ "bank" in "bank account".</p>
+  </div>
+  <div class="timeline-item">
+    <h4>Era 5: Large Language Models (2020+)</h4>
+    <p>GPT-3/4, Claude, Llama: Massive transformers that can read, write, reason, code, and converse. The current state of the art.</p>
+  </div>
+</div>
+
+<h3>Word Embeddings in Practice</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — Word2Vec Embeddings</div>
+<pre><code><span class="kw">from</span> gensim.models <span class="kw">import</span> KeyedVectors
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Load pre-trained Google Word2Vec (3 million words, 300 dimensions)</span>
+<span class="cm"># model = KeyedVectors.load_word2vec_format('GoogleNews-vectors.bin', binary=True)</span>
+
+<span class="cm"># Simulated examples of what Word2Vec captures:</span>
+<span class="cm"># model.most_similar('king')        → ['queen', 'monarch', 'prince', ...]</span>
+<span class="cm"># model.most_similar(positive=['king', 'woman'], negative=['man'])</span>
+<span class="cm">#   → ['queen', 'empress', ...]     ← king - man + woman ≈ queen!</span>
+<span class="cm"># model.most_similar('Python')      → ['Java', 'C++', 'Ruby', ...]</span>
+<span class="cm"># model.similarity('cat', 'dog')    → 0.76  (high similarity)</span>
+<span class="cm"># model.similarity('cat', 'car')    → 0.21  (low similarity)</span>
+
+<span class="cm"># Each word is a 300-dimensional vector:</span>
+<span class="cm"># model['cat'].shape    → (300,)</span>
+<span class="cm"># model['dog'].shape    → (300,)</span>
+
+<span class="cm"># Modern alternative: Use HuggingFace sentence-transformers</span>
+<span class="kw">from</span> sentence_transformers <span class="kw">import</span> SentenceTransformer
+
+model = SentenceTransformer(<span class="str">'all-MiniLM-L6-v2'</span>)  <span class="cm"># Small, fast, good</span>
+
+sentences = [
+    <span class="str">"The cat sat on the mat"</span>,
+    <span class="str">"A kitten was resting on the rug"</span>,
+    <span class="str">"The stock market crashed today"</span>
+]
+embeddings = model.encode(sentences)
+<span class="fn">print</span>(<span class="str">f"Shape: {embeddings.shape}"</span>)  <span class="cm"># (3, 384) — 384-dim per sentence</span>
+
+<span class="cm"># Cosine similarity</span>
+<span class="kw">from</span> sklearn.metrics.pairwise <span class="kw">import</span> cosine_similarity
+sims = cosine_similarity(embeddings)
+<span class="fn">print</span>(<span class="str">f"Cat-Kitten similarity: {sims[0][1]:.3f}"</span>)  <span class="cm"># ~0.75 (high!)</span>
+<span class="fn">print</span>(<span class="str">f"Cat-Stock similarity:  {sims[0][2]:.3f}"</span>)  <span class="cm"># ~0.05 (low)</span></code></pre>
+</div>
+
+<h2>Tokenization — Breaking Text into Pieces</h2>
+
+<p>LLMs don't process whole words — they use <strong>subword tokens</strong>. "unhappiness" → ["un", "happiness"] or ["un", "happ", "iness"]. This handles any word, including made-up ones.</p>
+
+<div class="code-block">
+  <div class="code-header">Python — Tokenization with Transformers</div>
+<pre><code><span class="kw">from</span> transformers <span class="kw">import</span> AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(<span class="str">"gpt2"</span>)
+
+text = <span class="str">"Machine learning is transforming healthcare and manufacturing."</span>
+tokens = tokenizer.encode(text)
+decoded = [tokenizer.decode([t]) <span class="kw">for</span> t <span class="kw">in</span> tokens]
+
+<span class="fn">print</span>(<span class="str">f"Text:     {text}"</span>)
+<span class="fn">print</span>(<span class="str">f"Token IDs: {tokens}"</span>)
+<span class="fn">print</span>(<span class="str">f"Tokens:    {decoded}"</span>)
+<span class="fn">print</span>(<span class="str">f"Num tokens: {len(tokens)}"</span>)
+<span class="cm"># Tokens: ['Machine', ' learning', ' is', ' transforming', ' healthcare',</span>
+<span class="cm">#          ' and', ' manufacturing', '.']</span>
+
+<span class="cm"># Rule of thumb: 1 token ≈ 0.75 words (English)</span>
+<span class="cm"># GPT-4 context: 128K tokens ≈ 96,000 words ≈ 300 pages</span></code></pre>
+</div>
+
+<h2>The Transformer for NLP — Deep Dive</h2>
+
+<h3>Encoder vs. Decoder</h3>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>Encoder (BERT-style)</h4>
+    <p><strong>Bidirectional</strong> — sees ALL words at once. Best for understanding tasks: classification, NER, sentiment, search.</p>
+    <p>Models: BERT, RoBERTa, DeBERTa</p>
+  </div>
+  <div class="card">
+    <h4>Decoder (GPT-style)</h4>
+    <p><strong>Autoregressive</strong> — generates one token at a time, left-to-right. Best for generation: text, code, chat.</p>
+    <p>Models: GPT-4, Claude, Llama, Gemini</p>
+  </div>
+  <div class="card">
+    <h4>Encoder-Decoder (T5-style)</h4>
+    <p><strong>Sequence-to-sequence</strong> — encoder understands input, decoder generates output. Best for translation, summarization.</p>
+    <p>Models: T5, BART, mBART</p>
+  </div>
+</div>
+
+<h3>How GPT Generates Text</h3>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div><strong>Input</strong>: "The capital of France is"</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div><strong>Tokenize</strong>: ["The", " capital", " of", " France", " is"]</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div><strong>Process through 96 transformer layers</strong> with self-attention</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div><strong>Predict next token probability</strong>: "Paris" (0.95), "Lyon" (0.02), "Marseille" (0.01), ...</div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div><strong>Sample</strong>: Choose "Paris" → append to input</div>
+  </div>
+  <div class="step">
+    <div class="step-num">6</div>
+    <div><strong>Repeat</strong>: "The capital of France is Paris" → predict next token → "." → done</div>
+  </div>
+</div>
+
+<div class="callout note">
+  <div class="callout-title">🎯 Key Insight</div>
+  <p>GPT doesn't "know" facts — it predicts the most likely next token based on patterns seen in training data. It's an incredibly sophisticated autocomplete. But this simple mechanism, at sufficient scale, produces remarkably intelligent-seeming behavior.</p>
+</div>
+
+<h2>Using LLMs in Practice</h2>
+
+<h3>1. Prompt Engineering — Talking to LLMs Effectively</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — OpenAI API with Prompt Engineering</div>
+<pre><code><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = OpenAI()  <span class="cm"># Uses OPENAI_API_KEY env variable</span>
+
+<span class="cm"># ❌ BAD PROMPT — vague, no structure</span>
+bad_response = client.chat.completions.create(
+    model=<span class="str">"gpt-4"</span>,
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"Write about AI"</span>}]
+)
+
+<span class="cm"># ✅ GOOD PROMPT — specific, structured, with examples</span>
+good_response = client.chat.completions.create(
+    model=<span class="str">"gpt-4"</span>,
+    messages=[
+        {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"""You are a technical writer specializing
+         in AI. Write in clear, concise language suitable for executives.
+         Always include specific numbers and examples."""</span>},
+        {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"""Write a 3-paragraph executive summary about
+         how AI is transforming manufacturing. Include:
+         1. Current adoption statistics
+         2. Top 3 use cases with ROI numbers
+         3. Implementation timeline recommendation
+         Format with clear headers."""</span>}
+    ],
+    temperature=<span class="num">0.3</span>,   <span class="cm"># Lower = more focused/deterministic</span>
+    max_tokens=<span class="num">500</span>
+)</code></pre>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">🎨 Prompt Engineering Cheat Sheet</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Technique</th><th>Example</th><th>Use Case</th></tr></thead>
+      <tbody>
+        <tr><td><strong>System role</strong></td><td>"You are a Python expert..."</td><td>Set persona/expertise</td></tr>
+        <tr><td><strong>Few-shot examples</strong></td><td>"Input: X → Output: Y"</td><td>Teach format by example</td></tr>
+        <tr><td><strong>Chain-of-thought</strong></td><td>"Think step by step..."</td><td>Complex reasoning</td></tr>
+        <tr><td><strong>Output format</strong></td><td>"Respond in JSON format..."</td><td>Structured output</td></tr>
+        <tr><td><strong>Constraints</strong></td><td>"Maximum 100 words..."</td><td>Control length/scope</td></tr>
+        <tr><td><strong>Temperature</strong></td><td>0.0–0.3 factual, 0.7–1.0 creative</td><td>Control randomness</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3>2. Fine-tuning — Teaching an LLM Your Domain</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — Fine-tuning with HuggingFace</div>
+<pre><code><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForSequenceClassification, AutoTokenizer
+<span class="kw">from</span> transformers <span class="kw">import</span> Trainer, TrainingArguments
+<span class="kw">from</span> datasets <span class="kw">import</span> load_dataset
+
+<span class="cm"># Load a pre-trained model and tokenizer</span>
+model_name = <span class="str">"distilbert-base-uncased"</span>
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name, num_labels=<span class="num">2</span>
+)
+
+<span class="cm"># Load dataset (e.g., sentiment analysis)</span>
+dataset = load_dataset(<span class="str">"imdb"</span>)
+
+<span class="cm"># Tokenize</span>
+<span class="kw">def</span> <span class="fn">tokenize</span>(examples):
+    <span class="kw">return</span> tokenizer(examples[<span class="str">"text"</span>], truncation=<span class="kw">True</span>, padding=<span class="str">"max_length"</span>, max_length=<span class="num">256</span>)
+
+dataset = dataset.map(tokenize, batched=<span class="kw">True</span>)
+
+<span class="cm"># Training configuration</span>
+training_args = TrainingArguments(
+    output_dir=<span class="str">"./results"</span>,
+    num_train_epochs=<span class="num">3</span>,
+    per_device_train_batch_size=<span class="num">16</span>,
+    per_device_eval_batch_size=<span class="num">64</span>,
+    learning_rate=<span class="num">2e-5</span>,
+    evaluation_strategy=<span class="str">"epoch"</span>,
+    save_strategy=<span class="str">"epoch"</span>,
+    load_best_model_at_end=<span class="kw">True</span>,
+)
+
+<span class="cm"># Train!</span>
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset[<span class="str">"train"</span>].select(<span class="fn">range</span>(<span class="num">5000</span>)),
+    eval_dataset=dataset[<span class="str">"test"</span>].select(<span class="fn">range</span>(<span class="num">1000</span>)),
+)
+trainer.train()
+<span class="cm"># Fine-tuned model achieves ~92% accuracy in just 3 epochs!</span></code></pre>
+</div>
+
+<h3>3. RAG — Retrieval-Augmented Generation</h3>
+
+<div class="callout important">
+  <div class="callout-title">📚 The Most Practical LLM Architecture for Business</div>
+  <p>RAG solves hallucination by giving the LLM access to your actual documents. Instead of hoping the LLM "knows" your company's policies, you retrieve relevant documents and include them in the prompt.</p>
+</div>
+
+<div class="ascii-diagram">
+<pre>
+  RAG ARCHITECTURE
+
+  User Question: "What's our refund policy for enterprise clients?"
+       │
+       ▼
+  ┌──────────────────┐
+  │  1. EMBED QUERY  │  Convert question to vector
+  └──────────────────┘
+       │
+       ▼
+  ┌──────────────────┐     ┌─────────────────────────┐
+  │  2. VECTOR SEARCH│────▶│  Vector Database          │
+  │                  │     │  (Pinecone/Weaviate/FAISS)│
+  │  Find top-5 most │◀────│  Your documents embedded  │
+  │  relevant docs   │     │  as vectors               │
+  └──────────────────┘     └─────────────────────────┘
+       │
+       ▼ Returns: 5 relevant document chunks
+  ┌──────────────────┐
+  │  3. AUGMENT      │  Combine question + retrieved docs
+  │     PROMPT       │  "Based on these documents: [docs]
+  │                  │   Answer: [question]"
+  └──────────────────┘
+       │
+       ▼
+  ┌──────────────────┐
+  │  4. GENERATE     │  LLM generates answer grounded
+  │     (GPT-4)      │  in YOUR actual documents
+  └──────────────────┘
+       │
+       ▼
+  "Enterprise clients can request full refunds within 30 days
+   per Section 4.2 of the Enterprise Agreement..."
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Simple RAG with LangChain</div>
+<pre><code><span class="kw">from</span> langchain_community.document_loaders <span class="kw">import</span> DirectoryLoader
+<span class="kw">from</span> langchain.text_splitter <span class="kw">import</span> RecursiveCharacterTextSplitter
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> FAISS
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> OpenAIEmbeddings, ChatOpenAI
+<span class="kw">from</span> langchain.chains <span class="kw">import</span> RetrievalQA
+
+<span class="cm"># Step 1: Load your documents</span>
+loader = DirectoryLoader(<span class="str">"./company_docs/"</span>, glob=<span class="str">"**/*.md"</span>)
+documents = loader.load()
+
+<span class="cm"># Step 2: Split into chunks</span>
+splitter = RecursiveCharacterTextSplitter(chunk_size=<span class="num">500</span>, chunk_overlap=<span class="num">50</span>)
+chunks = splitter.split_documents(documents)
+
+<span class="cm"># Step 3: Create vector store</span>
+embeddings = OpenAIEmbeddings()
+vectorstore = FAISS.from_documents(chunks, embeddings)
+
+<span class="cm"># Step 4: Create RAG chain</span>
+llm = ChatOpenAI(model=<span class="str">"gpt-4"</span>, temperature=<span class="num">0</span>)
+qa_chain = RetrievalQA.from_chain_type(
+    llm=llm,
+    retriever=vectorstore.as_retriever(search_kwargs={<span class="str">"k"</span>: <span class="num">5</span>}),
+    return_source_documents=<span class="kw">True</span>
+)
+
+<span class="cm"># Step 5: Ask questions!</span>
+result = qa_chain.invoke({<span class="str">"query"</span>: <span class="str">"What's our refund policy?"</span>})
+<span class="fn">print</span>(result[<span class="str">"result"</span>])
+<span class="fn">print</span>(<span class="str">f"Sources: {[doc.metadata['source'] for doc in result['source_documents']]}"</span>)</code></pre>
+</div>
+
+<h2>Key NLP Tasks & How to Solve Them</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Task</th><th>Description</th><th>Best Approach (2024+)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Text Classification</strong></td><td>Categorize text (spam/not, sentiment, topic)</td><td>Fine-tune BERT/DeBERTa or prompt GPT-4</td></tr>
+      <tr><td><strong>Named Entity Recognition</strong></td><td>Extract entities (names, dates, companies)</td><td>Fine-tune token classifier or GPT-4 structured output</td></tr>
+      <tr><td><strong>Summarization</strong></td><td>Condense long text</td><td>GPT-4 / Claude with prompt engineering</td></tr>
+      <tr><td><strong>Translation</strong></td><td>Convert between languages</td><td>GPT-4, Google Translate API, mBART</td></tr>
+      <tr><td><strong>Question Answering</strong></td><td>Answer questions from text</td><td>RAG (retrieve + generate)</td></tr>
+      <tr><td><strong>Code Generation</strong></td><td>Write code from description</td><td>GPT-4, Claude, Copilot, CodeLlama</td></tr>
+      <tr><td><strong>Chatbot</strong></td><td>Conversational AI</td><td>GPT-4/Claude with system prompts</td></tr>
+      <tr><td><strong>Semantic Search</strong></td><td>Find similar documents</td><td>Sentence embeddings + vector DB</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>The LLM Landscape (2024–2025)</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>GPT-4 & o1 (OpenAI)</h4>
+    <p>Most capable overall. Multimodal (text + images). o1 adds deep reasoning. Best for complex tasks. API-only, expensive.</p>
+  </div>
+  <div class="card">
+    <h4>Claude 3.5 (Anthropic)</h4>
+    <p>Best for long documents (200K tokens), coding, safety. Excellent at following complex instructions. Strong reasoning.</p>
+  </div>
+  <div class="card">
+    <h4>Gemini (Google)</h4>
+    <p>Multimodal native (text, image, audio, video). Deep Google integration. Strong at research and factual tasks.</p>
+  </div>
+  <div class="card">
+    <h4>Llama 3.1 (Meta)</h4>
+    <p>Best open-source model. 8B / 70B / 405B sizes. Free to use and modify. Can run locally. Competitive with GPT-3.5.</p>
+  </div>
+  <div class="card">
+    <h4>Mistral / Mixtral</h4>
+    <p>European open-source challenger. 7B size punches above its weight. Mixture-of-experts architecture. Highly efficient.</p>
+  </div>
+  <div class="card">
+    <h4>Specialized Models</h4>
+    <p>CodeLlama (code), BioMistral (medical), StarCoder2 (code), Whisper (speech), DALL-E/Flux (images).</p>
+  </div>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 6 — Key Takeaways</h4>
+  <ul>
+    <li>NLP evolved: Bag of Words → Word2Vec → BERT → GPT → Foundation Models</li>
+    <li><strong>Transformers + self-attention</strong> are the architecture behind ALL modern language AI</li>
+    <li><strong>Prompt engineering</strong> is the fastest way to get value from LLMs — no training required</li>
+    <li><strong>Fine-tuning</strong> adapts a model to your specific domain with your data</li>
+    <li><strong>RAG</strong> is the most practical pattern for business — reduces hallucination, uses your docs</li>
+    <li>GPT-4/Claude for quality, Llama 3 for open-source/privacy, Mistral for efficiency</li>
+    <li>The field moves FAST — models from 6 months ago are often obsolete</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch05-deep-learning.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">Deep Learning & Neural Networks</span>
+  </a>
+  <a class="next" href="ch07-computer-vision.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">Computer Vision</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 6 of 12</p>
+</footer>
+
+</body>
+</html>

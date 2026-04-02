@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10: How AI Is Changing the World — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a class="active" href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 10</div>
+  <h1>How AI Is Changing the World</h1>
+  <p class="ch-subtitle">Industry by industry, AI is reshaping how we work, live, discover, and create. The biggest transformation since the internet — and it's just getting started.</p>
+</div>
+
+<div class="content">
+
+<div class="callout important">
+  <div class="callout-title">🌍 The Scale of the Shift</div>
+  <p>AI is projected to add <strong>$15.7 trillion to the global economy by 2030</strong> (PwC). That's more than the current GDP of China. Every industry, every job, every company will be touched. Those who understand AI will thrive. Those who ignore it will be disrupted.</p>
+</div>
+
+<h2>Healthcare — AI as Doctor's Copilot</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🩻 Medical Imaging</h4>
+    <p>AI reads X-rays, CT scans, MRIs with radiologist-level accuracy. Google's LYNA detects metastatic breast cancer with 99% accuracy. Catches things humans miss.</p>
+  </div>
+  <div class="card">
+    <h4>💊 Drug Discovery</h4>
+    <p>AlphaFold predicted structures for 200M+ proteins. AI screens millions of compounds in days vs. years. Insilico Medicine: AI-designed drug to clinical trials in 18 months (vs. 4-5 years typically).</p>
+  </div>
+  <div class="card">
+    <h4>📋 Clinical Documentation</h4>
+    <p>AI scribes auto-generate clinical notes from doctor-patient conversations. Saves 2+ hours/day per physician. DAX Copilot (Microsoft/Nuance) deployed in 1000+ clinics.</p>
+  </div>
+  <div class="card">
+    <h4>🧬 Genomics</h4>
+    <p>AI identifies disease-causing genetic variants. Predicts cancer risk from DNA. Personalizes treatment based on genetic profile.</p>
+  </div>
+</div>
+
+<h2>Manufacturing — The Smart Factory</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Application</th><th>Technology</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Visual Quality Inspection</strong></td><td>CNN image classification</td><td>Detects defects 10× faster at 99.5% accuracy. Replaces manual inspection.</td></tr>
+      <tr><td><strong>Predictive Maintenance</strong></td><td>Time-series ML</td><td>Predicts equipment failures 2-4 weeks before they happen. Reduces downtime 30-50%.</td></tr>
+      <tr><td><strong>Demand Forecasting</strong></td><td>Gradient boosting / LSTM</td><td>20-40% improvement in forecast accuracy. Reduces inventory costs.</td></tr>
+      <tr><td><strong>Process Optimization</strong></td><td>Reinforcement learning</td><td>Google used RL to cut data center cooling energy by 40%.</td></tr>
+      <tr><td><strong>Robotic Assembly</strong></td><td>Computer vision + RL</td><td>Robots learn complex assembly tasks from demonstration.</td></tr>
+      <tr><td><strong>Supply Chain</strong></td><td>Graph neural networks</td><td>Optimizes routing, inventory allocation across global supply chains.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Finance — AI-Powered Money</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🛡️ Fraud Detection</h4>
+    <p>ML models analyze transactions in real-time. JP Morgan's system prevented $1B+ in fraud. False positives reduced 50-80% vs. rule-based systems.</p>
+  </div>
+  <div class="card">
+    <h4>📈 Algorithmic Trading</h4>
+    <p>60-73% of US equity trades are algorithmic. Renaissance Technologies: 66% annual returns for 30 years using ML. Citadel, Two Sigma, DE Shaw.</p>
+  </div>
+  <div class="card">
+    <h4>💳 Credit Scoring</h4>
+    <p>ML uses alternative data (phone usage, social patterns) to score thin-file borrowers. Expands access to credit in developing countries.</p>
+  </div>
+  <div class="card">
+    <h4>🤖 Robo-Advisors</h4>
+    <p>Automated portfolio management. Wealthfront, Betterment manage $50B+. Democratizes investment advice previously only for the wealthy.</p>
+  </div>
+</div>
+
+<h2>Education — Personalized Learning at Scale</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>👨‍🏫 AI Tutors</h4>
+    <p>Khan Academy's Khanmigo (GPT-4 powered) gives every student a personal tutor. Adapts pace, style, and difficulty to each learner. Socratic dialogue, not just answers.</p>
+  </div>
+  <div class="card">
+    <h4>📝 Automated Assessment</h4>
+    <p>AI grades essays, code, and open-ended responses. Provides instant, detailed feedback. Teachers focus on teaching, not grading.</p>
+  </div>
+  <div class="card">
+    <h4>🌐 Language Learning</h4>
+    <p>Duolingo uses AI to personalize lessons and now offers AI conversation partners. Speak with an AI in any language, get real-time pronunciation feedback.</p>
+  </div>
+</div>
+
+<h2>Transportation — Self-Driving Everything</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Company</th><th>Technology</th><th>Status (2024)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Waymo</strong></td><td>Lidar + camera + ML</td><td>100K+ commercial rides/week in SF, Phoenix, LA. Fully driverless.</td></tr>
+      <tr><td><strong>Tesla</strong></td><td>Camera-only + neural nets</td><td>FSD (supervised) deployed to 2M+ cars. End-to-end neural net.</td></tr>
+      <tr><td><strong>Cruise</strong></td><td>Lidar + camera</td><td>Operations paused 2023, restructuring. Shows challenges of deployment.</td></tr>
+      <tr><td><strong>Nuro</strong></td><td>Autonomous delivery</td><td>Small autonomous delivery vehicles in select markets.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Creative Industries — AI as Co-Creator</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🎨 Art & Design</h4>
+    <p>Midjourney, DALL-E, Stable Diffusion generate photorealistic images from text. Designers use AI for ideation and prototyping. "An image that took a designer 3 hours now takes 30 seconds."</p>
+  </div>
+  <div class="card">
+    <h4>🎵 Music</h4>
+    <p>Suno and Udio generate full songs with vocals from text. AI assists in composition, mixing, mastering. RIAA debates ownership of AI-generated music.</p>
+  </div>
+  <div class="card">
+    <h4>🎬 Video & Film</h4>
+    <p>Sora (OpenAI), Runway ML generate video from text. AI rotoscoping, background replacement, voice cloning. Post-production costs dropping 50%+.</p>
+  </div>
+  <div class="card">
+    <h4>✍️ Writing & Content</h4>
+    <p>AI generates first drafts, marketing copy, social media posts, documentation. Human editors refine. Content production speed: 5-10× improvement.</p>
+  </div>
+</div>
+
+<h2>Science — Accelerating Discovery</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Discovery</th><th>AI's Role</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Protein Folding</strong></td><td>AlphaFold predicted 200M+ protein structures</td><td>Solved 50-year biology grand challenge. Nobel Prize 2024.</td></tr>
+      <tr><td><strong>Material Science</strong></td><td>GNoME discovered 2.2M new crystal structures</td><td>800 years of knowledge in months. Accelerates battery, solar research.</td></tr>
+      <tr><td><strong>Climate Science</strong></td><td>GraphCast weather model outperforms 40-year models</td><td>10-day forecasts in 1 minute (vs. hours on supercomputers).</td></tr>
+      <tr><td><strong>Mathematics</strong></td><td>AlphaGeometry solves Olympic-level geometry problems</td><td>AI approaching mathematical reasoning ability.</td></tr>
+      <tr><td><strong>Astronomy</strong></td><td>AI discovers exoplanets from telescope data</td><td>Classifies millions of galaxies, finds patterns humans can't see.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Agriculture — Feeding 10 Billion People</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🌱 Crop Monitoring</h4>
+    <p>Drones + computer vision scan thousands of acres. Detect diseases, pests, nutrient deficiencies early. Precision farming reduces pesticide use 25-50%.</p>
+  </div>
+  <div class="card">
+    <h4>🤖 Autonomous Farming</h4>
+    <p>Self-driving tractors (John Deere). Robotic harvesting of delicate crops (strawberries, lettuce). Operates 24/7 regardless of labor shortages.</p>
+  </div>
+  <div class="card">
+    <h4>📊 Yield Prediction</h4>
+    <p>ML predicts crop yields from satellite imagery + weather + soil data. Helps farmers plan planting, pricing, insurance. Accuracy within 5-10%.</p>
+  </div>
+</div>
+
+<h2>The Job Market Impact</h2>
+
+<div class="callout warn">
+  <div class="callout-title">⚡ The Honest Assessment</div>
+  <ul>
+    <li><strong>Jobs AI will transform most</strong>: data entry, customer service, translation, basic coding, bookkeeping, simple content creation, paralegal research</li>
+    <li><strong>Jobs AI will augment (not replace)</strong>: software engineering, doctors, lawyers, designers, teachers, analysts, managers</li>
+    <li><strong>Jobs AI creates</strong>: AI engineers, prompt engineers, AI ethicists, data annotators, AI trainers, AI product managers</li>
+    <li><strong>Key insight</strong>: AI replaces <em>tasks</em>, not entire <em>jobs</em>. Most jobs will be redefined, not eliminated.</li>
+    <li><strong>Goldman Sachs estimate</strong>: 300M jobs globally will be affected. But the industrial revolution also displaced millions — and created far more jobs than it destroyed.</li>
+  </ul>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">🛡️ How to Be "AI-Proof"</div>
+  <ol>
+    <li><strong>Learn to use AI tools</strong> — those who use AI will replace those who don't</li>
+    <li><strong>Develop judgment</strong> — knowing WHAT to build matters more than HOW (AI handles the how)</li>
+    <li><strong>Build human skills</strong> — leadership, empathy, creativity, complex negotiation, physical skills</li>
+    <li><strong>Go deep in domain expertise</strong> — AI + deep domain knowledge = the winning combination</li>
+    <li><strong>Stay curious and adaptable</strong> — the specific tools will change; the ability to learn won't</li>
+  </ol>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 10 — Key Takeaways</h4>
+  <ul>
+    <li>AI is projected to add <strong>$15.7 trillion</strong> to the global economy by 2030</li>
+    <li><strong>Healthcare</strong>: AI matches radiologists, discovers drugs 10× faster, predicts protein structures</li>
+    <li><strong>Manufacturing</strong>: Visual inspection, predictive maintenance, demand forecasting, process optimization</li>
+    <li><strong>Finance</strong>: Fraud detection, algorithmic trading, credit scoring, robo-advisors</li>
+    <li><strong>Creative</strong>: AI generates images, music, video, and text — augmenting (not replacing) creators</li>
+    <li><strong>Science</strong>: AlphaFold, GNoME, GraphCast — AI is accelerating fundamental discovery</li>
+    <li>AI replaces <strong>tasks</strong>, not jobs. The winners combine <strong>AI skills + domain expertise</strong>.</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch09-learning-roadmap.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">Your Learning Roadmap</span>
+  </a>
+  <a class="next" href="ch11-business-money.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">Building AI Businesses & Making Money</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 10 of 12</p>
+</footer>
+
+</body>
+</html>

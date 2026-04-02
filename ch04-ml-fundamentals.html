@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4: ML Algorithms & Fundamentals — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a class="active" href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 04</div>
+  <h1>ML Algorithms & Fundamentals</h1>
+  <p class="ch-subtitle">The complete guide to classical machine learning — supervised, unsupervised, and reinforcement learning algorithms with intuition, code, and when to use what.</p>
+</div>
+
+<div class="content">
+
+<h2>The ML Pipeline — Before Algorithms</h2>
+
+<p>Every ML project follows the same workflow, regardless of algorithm:</p>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div><strong>Collect Data</strong> — Gather raw data from databases, APIs, files, sensors</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div><strong>Explore & Clean</strong> — Handle missing values, outliers, understand distributions</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div><strong>Feature Engineering</strong> — Create, transform, and select the right input features</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div><strong>Split Data</strong> — Train (70-80%), Validation (10-15%), Test (10-15%)</div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div><strong>Train Model</strong> — Fit algorithm on training data</div>
+  </div>
+  <div class="step">
+    <div class="step-num">6</div>
+    <div><strong>Evaluate</strong> — Measure performance on held-out test data</div>
+  </div>
+  <div class="step">
+    <div class="step-num">7</div>
+    <div><strong>Tune & Iterate</strong> — Adjust hyperparameters, add features, try different algorithms</div>
+  </div>
+  <div class="step">
+    <div class="step-num">8</div>
+    <div><strong>Deploy</strong> — Serve predictions in production</div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<h2>Part I: Supervised Learning</h2>
+<!-- ================================================== -->
+
+<p>You have <strong>labeled data</strong> — inputs paired with correct answers. The model learns the mapping from input → output.</p>
+
+<h3>1. Linear Regression — "Draw the Best Line"</h3>
+
+<div class="analogy-box">
+  <h4>🎯 Analogy</h4>
+  <p>Imagine plotting house size vs. price on a scatter plot. Linear regression draws the single straight line that best fits all the points. For any new house size, just read the price off the line.</p>
+</div>
+
+<div class="formula-box">
+  <strong>Model:</strong> ŷ = w₁x₁ + w₂x₂ + ... + wₙxₙ + b<br>
+  <strong>Loss:</strong> MSE = (1/n) Σ(ŷᵢ - yᵢ)²<br>
+  <strong>Goal:</strong> Find weights w and bias b that minimize MSE
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Linear Regression</div>
+<pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Generate data: house size → price</span>
+np.random.seed(<span class="num">42</span>)
+X = np.random.rand(<span class="num">200</span>, <span class="num">1</span>) * <span class="num">3000</span>  <span class="cm"># sq ft (0–3000)</span>
+y = <span class="num">50000</span> + <span class="num">200</span> * X.ravel() + np.random.randn(<span class="num">200</span>) * <span class="num">30000</span>
+
+<span class="cm"># Split</span>
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="num">0.2</span>)
+
+<span class="cm"># Train</span>
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+<span class="cm"># Evaluate</span>
+y_pred = model.predict(X_test)
+<span class="fn">print</span>(<span class="str">f"R² Score: {r2_score(y_test, y_pred):.3f}"</span>)
+<span class="fn">print</span>(<span class="str">f"RMSE: ${mean_squared_error(y_test, y_pred, squared=False):,.0f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Price = ${model.coef_[0]:.0f} × sqft + ${model.intercept_:,.0f}"</span>)</code></pre>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Use When</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Simple, fast, interpretable</td>
+        <td>Only captures linear relationships</td>
+        <td>Baseline prediction, known linear relationship, need explainability</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>2. Logistic Regression — "Classify with a Curve"</h3>
+
+<p>Despite the name, this is a <strong>classification</strong> algorithm. It outputs probabilities using the sigmoid function.</p>
+
+<div class="formula-box">
+  <strong>Sigmoid:</strong> σ(z) = 1 / (1 + e⁻ᶻ) → squashes any number to [0, 1]<br>
+  <strong>Decision:</strong> if σ(wᵀx + b) > 0.5 → class 1, else → class 0<br>
+  <strong>Loss:</strong> Binary Cross-Entropy = -[y·log(ŷ) + (1-y)·log(1-ŷ)]
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Logistic Regression (Spam Classifier)</div>
+<pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_classification
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score, classification_report
+
+<span class="cm"># Generate binary classification data</span>
+X, y = make_classification(n_samples=<span class="num">1000</span>, n_features=<span class="num">20</span>,
+                           n_informative=<span class="num">10</span>, random_state=<span class="num">42</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="num">0.2</span>)
+
+model = LogisticRegression(max_iter=<span class="num">1000</span>)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+<span class="fn">print</span>(<span class="str">f"Accuracy: {accuracy_score(y_test, y_pred):.1%}"</span>)
+<span class="fn">print</span>(classification_report(y_test, y_pred))
+<span class="cm"># Shows precision, recall, F1-score for each class</span></code></pre>
+</div>
+
+<h3>3. Decision Trees — "Play 20 Questions with Data"</h3>
+
+<div class="analogy-box">
+  <h4>🌳 Analogy</h4>
+  <p>A decision tree works like a game of 20 questions. "Is income > $50K?" → Yes → "Is age > 30?" → Yes → "Approve loan." Each question splits the data into more pure groups until we reach a decision.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Decision Tree Classifier</div>
+<pre><code><span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier, export_text
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+
+<span class="cm"># Classic iris dataset (flower classification)</span>
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>
+)
+
+tree = DecisionTreeClassifier(max_depth=<span class="num">3</span>, random_state=<span class="num">42</span>)
+tree.fit(X_train, y_train)
+
+<span class="fn">print</span>(<span class="str">f"Accuracy: {tree.score(X_test, y_test):.1%}"</span>)
+<span class="fn">print</span>(<span class="str">"\nDecision Rules:"</span>)
+<span class="fn">print</span>(export_text(tree, feature_names=iris.feature_names))
+<span class="cm"># |--- petal width (cm) <= 0.80</span>
+<span class="cm"># |   |--- class: setosa</span>
+<span class="cm"># |--- petal width (cm) >  0.80</span>
+<span class="cm"># |   |--- petal width (cm) <= 1.75</span>
+<span class="cm"># |   |   |--- class: versicolor</span>
+<span class="cm"># |   |--- petal width (cm) >  1.75</span>
+<span class="cm"># |   |   |--- class: virginica</span></code></pre>
+</div>
+
+<h3>4. Random Forest — "Wisdom of the Crowd"</h3>
+
+<p>Train 100+ different decision trees on random subsets of data → average their votes. Almost always better than a single tree.</p>
+
+<div class="code-block">
+  <div class="code-header">Python — Random Forest</div>
+<pre><code><span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+
+rf = RandomForestClassifier(n_estimators=<span class="num">100</span>, max_depth=<span class="num">5</span>, random_state=<span class="num">42</span>)
+rf.fit(X_train, y_train)
+<span class="fn">print</span>(<span class="str">f"Random Forest Accuracy: {rf.score(X_test, y_test):.1%}"</span>)
+
+<span class="cm"># Feature importance — which features matter most</span>
+<span class="kw">for</span> name, imp <span class="kw">in</span> <span class="fn">sorted</span>(<span class="fn">zip</span>(iris.feature_names, rf.feature_importances_),
+                        key=<span class="kw">lambda</span> x: x[<span class="num">1</span>], reverse=<span class="kw">True</span>):
+    <span class="fn">print</span>(<span class="str">f"  {name}: {imp:.3f}"</span>)
+<span class="cm"># petal width (cm): 0.442   ← most important</span>
+<span class="cm"># petal length (cm): 0.413</span>
+<span class="cm"># sepal length (cm): 0.108</span>
+<span class="cm"># sepal width (cm): 0.037   ← least important</span></code></pre>
+</div>
+
+<h3>5. Gradient Boosting (XGBoost / LightGBM) — "The Competition Winner"</h3>
+
+<div class="callout important">
+  <div class="callout-title">🏆 This Is What Wins Kaggle Competitions</div>
+  <p>XGBoost and LightGBM win a disproportionate share of tabular data competitions. They work by building trees <strong>sequentially</strong> — each new tree focuses on correcting the errors of previous trees.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — XGBoost</div>
+<pre><code><span class="kw">from</span> xgboost <span class="kw">import</span> XGBClassifier
+
+xgb = XGBClassifier(
+    n_estimators=<span class="num">100</span>,      <span class="cm"># Number of boosting rounds</span>
+    max_depth=<span class="num">4</span>,            <span class="cm"># Max depth per tree</span>
+    learning_rate=<span class="num">0.1</span>,      <span class="cm"># Step size shrinkage</span>
+    use_label_encoder=<span class="kw">False</span>,
+    eval_metric=<span class="str">'mlogloss'</span>
+)
+xgb.fit(X_train, y_train)
+<span class="fn">print</span>(<span class="str">f"XGBoost Accuracy: {xgb.score(X_test, y_test):.1%}"</span>)</code></pre>
+</div>
+
+<h3>6. Support Vector Machines (SVM) — "Find the Widest Road"</h3>
+
+<div class="analogy-box">
+  <h4>🛣️ Analogy</h4>
+  <p>Imagine red and blue dots on a table. SVM draws the line that separates them with the <strong>widest margin</strong> (road) between the closest points of each class. Wider margin = better generalization.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — SVM</div>
+<pre><code><span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+<span class="cm"># SVM is sensitive to feature scale — ALWAYS standardize</span>
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+svm = SVC(kernel=<span class="str">'rbf'</span>, C=<span class="num">1.0</span>, gamma=<span class="str">'scale'</span>)
+svm.fit(X_train_s, y_train)
+<span class="fn">print</span>(<span class="str">f"SVM Accuracy: {svm.score(X_test_s, y_test):.1%}"</span>)</code></pre>
+</div>
+
+<h3>7. K-Nearest Neighbors (KNN) — "You Are Who Your Friends Are"</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — KNN</div>
+<pre><code><span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+
+knn = KNeighborsClassifier(n_neighbors=<span class="num">5</span>)
+knn.fit(X_train_s, y_train)
+<span class="fn">print</span>(<span class="str">f"KNN Accuracy: {knn.score(X_test_s, y_test):.1%}"</span>)
+
+<span class="cm"># KNN has NO training phase — it just stores all data</span>
+<span class="cm"># Prediction: Find the 5 closest training points, majority vote</span></code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Part II: Unsupervised Learning</h2>
+<!-- ================================================== -->
+
+<p>No labels. The algorithm discovers hidden structure in data on its own.</p>
+
+<h3>8. K-Means Clustering — "Group Similar Things"</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — K-Means Clustering</div>
+<pre><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_blobs
+
+<span class="cm"># Generate 3 clusters</span>
+X, y_true = make_blobs(n_samples=<span class="num">300</span>, centers=<span class="num">3</span>,
+                        cluster_std=<span class="num">0.60</span>, random_state=<span class="num">42</span>)
+
+kmeans = KMeans(n_clusters=<span class="num">3</span>, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+labels = kmeans.fit_predict(X)
+
+<span class="fn">print</span>(<span class="str">f"Cluster centers:\n{kmeans.cluster_centers_}"</span>)
+<span class="fn">print</span>(<span class="str">f"Labels (first 10): {labels[:10]}"</span>)
+<span class="fn">print</span>(<span class="str">f"Inertia (lower=better): {kmeans.inertia_:.1f}"</span>)
+
+<span class="cm"># Use cases: Customer segmentation, anomaly detection,</span>
+<span class="cm"># image compression, document clustering</span></code></pre>
+</div>
+
+<h3>9. PCA — "Compress Without Losing Much"</h3>
+
+<div class="analogy-box">
+  <h4>📐 Analogy</h4>
+  <p>Imagine a 3D cloud of data points shaped like a flying disc. PCA finds the 2D plane that captures the most spread in the data, then projects everything onto that plane. You go from 3D → 2D with minimal information loss.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — PCA (Dimensionality Reduction)</div>
+<pre><code><span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+
+<span class="cm"># Reduce iris from 4 features to 2 for visualization</span>
+pca = PCA(n_components=<span class="num">2</span>)
+X_2d = pca.fit_transform(iris.data)
+
+<span class="fn">print</span>(<span class="str">f"Original shape: {iris.data.shape}"</span>)      <span class="cm"># (150, 4)</span>
+<span class="fn">print</span>(<span class="str">f"Reduced shape:  {X_2d.shape}"</span>)             <span class="cm"># (150, 2)</span>
+<span class="fn">print</span>(<span class="str">f"Variance explained: {pca.explained_variance_ratio_}"</span>)
+<span class="cm"># [0.925, 0.053] → first 2 components capture 97.8% of info!</span></code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Part III: Reinforcement Learning (RL)</h2>
+<!-- ================================================== -->
+
+<p>An <strong>agent</strong> learns by interacting with an <strong>environment</strong>, receiving <strong>rewards</strong> for good actions and <strong>penalties</strong> for bad ones.</p>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>Agent</h4>
+    <p>The learner/decision-maker (e.g., a robot, game player, self-driving car)</p>
+  </div>
+  <div class="card">
+    <h4>Environment</h4>
+    <p>The world the agent interacts with (e.g., a game, road, factory)</p>
+  </div>
+  <div class="card">
+    <h4>State</h4>
+    <p>Current situation (e.g., board position, sensor readings)</p>
+  </div>
+  <div class="card">
+    <h4>Action</h4>
+    <p>What the agent can do (e.g., move left, accelerate, bid $5)</p>
+  </div>
+  <div class="card">
+    <h4>Reward</h4>
+    <p>Feedback signal (+1 for winning, -1 for losing, etc.)</p>
+  </div>
+  <div class="card">
+    <h4>Policy</h4>
+    <p>The strategy: state → action mapping. Goal = find the optimal policy.</p>
+  </div>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Simple Q-Learning (Grid World)</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># 4x4 grid world: agent starts at (0,0), goal at (3,3)</span>
+Q = np.zeros((<span class="num">16</span>, <span class="num">4</span>))  <span class="cm"># 16 states, 4 actions (up/down/left/right)</span>
+learning_rate = <span class="num">0.1</span>
+discount = <span class="num">0.95</span>
+epsilon = <span class="num">0.1</span>  <span class="cm"># Exploration rate</span>
+
+<span class="kw">def</span> <span class="fn">step</span>(state, action):
+    <span class="cm">"""Simplified grid world transition."""</span>
+    row, col = state // <span class="num">4</span>, state % <span class="num">4</span>
+    <span class="kw">if</span> action == <span class="num">0</span>: row = <span class="fn">max</span>(row - <span class="num">1</span>, <span class="num">0</span>)    <span class="cm"># up</span>
+    <span class="kw">elif</span> action == <span class="num">1</span>: row = <span class="fn">min</span>(row + <span class="num">1</span>, <span class="num">3</span>)  <span class="cm"># down</span>
+    <span class="kw">elif</span> action == <span class="num">2</span>: col = <span class="fn">max</span>(col - <span class="num">1</span>, <span class="num">0</span>)  <span class="cm"># left</span>
+    <span class="kw">elif</span> action == <span class="num">3</span>: col = <span class="fn">min</span>(col + <span class="num">1</span>, <span class="num">3</span>)  <span class="cm"># right</span>
+    new_state = row * <span class="num">4</span> + col
+    reward = <span class="num">1.0</span> <span class="kw">if</span> new_state == <span class="num">15</span> <span class="kw">else</span> <span class="num">-0.01</span>
+    done = new_state == <span class="num">15</span>
+    <span class="kw">return</span> new_state, reward, done
+
+<span class="cm"># Train for 1000 episodes</span>
+<span class="kw">for</span> episode <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>):
+    state = <span class="num">0</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">100</span>):
+        <span class="cm"># Epsilon-greedy: explore randomly, or exploit best known action</span>
+        <span class="kw">if</span> np.random.random() < epsilon:
+            action = np.random.randint(<span class="num">4</span>)
+        <span class="kw">else</span>:
+            action = np.argmax(Q[state])
+
+        next_state, reward, done = step(state, action)
+
+        <span class="cm"># Q-learning update rule</span>
+        Q[state, action] += learning_rate * (
+            reward + discount * np.max(Q[next_state]) - Q[state, action]
+        )
+        state = next_state
+        <span class="kw">if</span> done: <span class="kw">break</span>
+
+<span class="fn">print</span>(<span class="str">"Learned optimal actions per state:"</span>)
+actions = [<span class="str">'↑'</span>, <span class="str">'↓'</span>, <span class="str">'←'</span>, <span class="str">'→'</span>]
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+    row = [actions[np.argmax(Q[i*<span class="num">4</span>+j])] <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>)]
+    <span class="fn">print</span>(<span class="str">"  "</span>.join(row))</code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Algorithm Selection Guide</h2>
+<!-- ================================================== -->
+
+<div class="callout tip">
+  <div class="callout-title">🗺️ Which Algorithm Should I Use?</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem Type</th><th>Data Size</th><th>Best Algorithms</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Continuous prediction</td><td>Any</td><td>Linear Regression, XGBoost, Neural Net</td><td>Start with linear, move to boosting</td></tr>
+        <tr><td>Binary classification</td><td>Small</td><td>Logistic Regression, SVM, Random Forest</td><td>Logistic for interpretability</td></tr>
+        <tr><td>Binary classification</td><td>Large</td><td>XGBoost, LightGBM, Neural Net</td><td>Boosting nearly always wins</td></tr>
+        <tr><td>Multi-class</td><td>Any</td><td>Random Forest, XGBoost, Neural Net</td><td>Softmax output for neural nets</td></tr>
+        <tr><td>Clustering</td><td>Small-Med</td><td>K-Means, DBSCAN</td><td>DBSCAN handles non-spherical clusters</td></tr>
+        <tr><td>Dimensionality reduction</td><td>Any</td><td>PCA, t-SNE, UMAP</td><td>PCA for speed, t-SNE/UMAP for viz</td></tr>
+        <tr><td>Image/Video</td><td>Large</td><td>CNNs, Vision Transformers</td><td>Deep learning required</td></tr>
+        <tr><td>Text/NLP</td><td>Large</td><td>Transformers, BERT, GPT</td><td>Use pretrained, fine-tune</td></tr>
+        <tr><td>Sequential decisions</td><td>Simulation</td><td>Q-Learning, PPO, SAC</td><td>Needs reward function design</td></tr>
+        <tr><td>Tabular data</td><td>Any</td><td>XGBoost, LightGBM</td><td><strong>Default choice for tabular</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Model Evaluation Metrics</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Use When</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Accuracy</strong></td><td>Correct / Total</td><td>Balanced classes</td></tr>
+      <tr><td><strong>Precision</strong></td><td>TP / (TP + FP)</td><td>Cost of false positives high (spam filter)</td></tr>
+      <tr><td><strong>Recall</strong></td><td>TP / (TP + FN)</td><td>Cost of misses high (cancer detection)</td></tr>
+      <tr><td><strong>F1 Score</strong></td><td>2 × (P×R) / (P+R)</td><td>Imbalanced classes, want balance</td></tr>
+      <tr><td><strong>AUC-ROC</strong></td><td>Area under ROC curve</td><td>Overall ranking quality</td></tr>
+      <tr><td><strong>MSE / RMSE</strong></td><td>Mean squared error</td><td>Regression (penalizes large errors)</td></tr>
+      <tr><td><strong>MAE</strong></td><td>Mean absolute error</td><td>Regression (robust to outliers)</td></tr>
+      <tr><td><strong>R²</strong></td><td>1 - (SS_res / SS_tot)</td><td>Regression (% variance explained)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout warn">
+  <div class="callout-title">⚠️ Common Beginner Mistakes</div>
+  <ul>
+    <li><strong>Using accuracy with imbalanced data</strong> — 99% accuracy means nothing if 99% of data is one class</li>
+    <li><strong>Not splitting data properly</strong> — NEVER evaluate on training data</li>
+    <li><strong>Data leakage</strong> — test data information leaking into training (e.g., normalizing before splitting)</li>
+    <li><strong>Not scaling features for SVM/KNN</strong> — distance-based algorithms need standardized features</li>
+    <li><strong>Skipping feature engineering</strong> — good features matter more than fancy algorithms</li>
+  </ul>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 4 — Key Takeaways</h4>
+  <ul>
+    <li><strong>Supervised</strong>: Linear/Logistic Regression → Decision Trees → Random Forest → XGBoost (increasing power)</li>
+    <li><strong>Unsupervised</strong>: K-Means for clustering, PCA for dimensionality reduction</li>
+    <li><strong>Reinforcement</strong>: Agent learns from rewards — games, robotics, optimization</li>
+    <li><strong>For tabular data</strong>: XGBoost/LightGBM is almost always the best starting point</li>
+    <li><strong>For images/text</strong>: Deep learning (covered in next chapters) is necessary</li>
+    <li>Feature engineering often matters more than algorithm choice</li>
+    <li>Always validate on held-out test data — never trust training metrics</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch03-math-foundations.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">The Mathematics Behind ML</span>
+  </a>
+  <a class="next" href="ch05-deep-learning.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">Deep Learning & Neural Networks</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 4 of 12</p>
+</footer>
+
+</body>
+</html>

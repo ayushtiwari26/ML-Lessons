@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Lessons — The Complete AI & Machine Learning Book</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .index-hero {
+    background: linear-gradient(135deg, #020617 0%, #0f172a 30%, #1e1b4b 60%, #312e81 100%);
+    color: #fff;
+    padding: 100px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .index-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 40%, rgba(99,102,241,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 75% 70%, rgba(245,158,11,0.12) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(16,185,129,0.1) 0%, transparent 40%);
+    animation: pulseGlow 12s ease-in-out infinite alternate;
+  }
+  @keyframes pulseGlow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+  .index-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    position: relative;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .index-hero h1 span { color: var(--accent); }
+  .index-hero .tagline {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .stat-val { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .hero-stat .stat-label { font-size: 0.82rem; opacity: 0.7; }
+
+  .chapters-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+  .chapters-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 40px;
+  }
+  .chapter-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .ch-link {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s ease;
+  }
+  .ch-link:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+  .ch-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .ch-info { flex: 1; }
+  .ch-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+    color: var(--dark);
+    border: none;
+    padding: 0;
+  }
+  .ch-info p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .ch-arrow {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+  }
+  .ch-link:hover .ch-arrow { color: var(--primary); transform: translateX(4px); }
+
+  .part-header {
+    margin: 40px 0 20px;
+    padding: 12px 20px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .part-header h3 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="index-hero">
+  <h1>The Complete Guide to<br><span>AI & Machine Learning</span></h1>
+  <p class="tagline">From zero to expert — everything you need to understand, learn, build, and profit from Artificial Intelligence. Your single source of truth.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-val">12</div>
+      <div class="stat-label">Chapters</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-val">100+</div>
+      <div class="stat-label">Concepts</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-val">50+</div>
+      <div class="stat-label">Code Examples</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-val">∞</div>
+      <div class="stat-label">Possibilities</div>
+    </div>
+  </div>
+</div>
+
+<div class="chapters-section">
+  <h2>Table of Contents</h2>
+
+  <!-- PART I -->
+  <div class="part-header"><h3>Part I — Foundations: Understanding AI</h3></div>
+  <div class="chapter-list">
+    <a class="ch-link" href="ch01-what-is-ai.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #6366f1, #818cf8);">01</div>
+      <div class="ch-info">
+        <h3>What is AI, Machine Learning & Deep Learning?</h3>
+        <p>The big picture — how AI, ML, and DL relate to each other. Definitions that actually make sense, with real-world analogies. The taxonomy of intelligent systems.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch02-history-evolution.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">02</div>
+      <div class="ch-info">
+        <h3>The History & Evolution of AI</h3>
+        <p>From Turing's dream to GPT-4 — the complete timeline. AI winters, breakthroughs, and the exponential curve we're riding now. How we got here and why it matters.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch03-math-foundations.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #ec4899, #f472b6);">03</div>
+      <div class="ch-info">
+        <h3>The Mathematics Behind ML</h3>
+        <p>Linear algebra, calculus, probability & statistics — explained for practitioners. Only the math you actually need, with intuitive visual explanations and Python examples.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- PART II -->
+  <div class="part-header"><h3>Part II — Core Machine Learning</h3></div>
+  <div class="chapter-list">
+    <a class="ch-link" href="ch04-ml-fundamentals.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">04</div>
+      <div class="ch-info">
+        <h3>ML Algorithms & Fundamentals</h3>
+        <p>Supervised, unsupervised, and reinforcement learning. Every major algorithm explained: regression, trees, SVMs, k-means, PCA, Q-learning. When to use what and why.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch05-deep-learning.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #ef4444, #f87171);">05</div>
+      <div class="ch-info">
+        <h3>Deep Learning & Neural Networks</h3>
+        <p>From perceptrons to transformers — the architecture that changed everything. CNNs, RNNs, LSTMs, attention mechanisms, and the mathematics of backpropagation made simple.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch06-nlp-llms.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #10b981, #34d399);">06</div>
+      <div class="ch-info">
+        <h3>NLP & Large Language Models</h3>
+        <p>How machines understand language. Word embeddings, transformers, BERT, GPT architecture, prompt engineering, fine-tuning, RAG, and building with LLM APIs.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch07-computer-vision.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">07</div>
+      <div class="ch-info">
+        <h3>Computer Vision</h3>
+        <p>Teaching machines to see. Image classification, object detection, segmentation, GANs, diffusion models, video understanding, and building vision pipelines in production.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- PART III -->
+  <div class="part-header"><h3>Part III — Becoming an AI/ML Engineer</h3></div>
+  <div class="chapter-list">
+    <a class="ch-link" href="ch08-tools-frameworks.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #14b8a6, #2dd4bf);">08</div>
+      <div class="ch-info">
+        <h3>Tools, Frameworks & Tech Stack</h3>
+        <p>Python, PyTorch, TensorFlow, scikit-learn, HuggingFace, LangChain, MLflow, cloud platforms — the complete toolkit for every AI/ML engineer with hands-on code.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch09-learning-roadmap.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #f97316, #fb923c);">09</div>
+      <div class="ch-info">
+        <h3>The Complete AI/ML Learning Roadmap</h3>
+        <p>Month-by-month plan to go from beginner to job-ready. Free resources, courses, projects to build, skills to develop, and interview preparation strategies.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- PART IV -->
+  <div class="part-header"><h3>Part IV — Impact, Business & The Future</h3></div>
+  <div class="chapter-list">
+    <a class="ch-link" href="ch10-world-impact.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">10</div>
+      <div class="ch-info">
+        <h3>How AI is Changing the World</h3>
+        <p>Industry-by-industry transformation: healthcare, finance, manufacturing, education, transportation, law, creative arts. The 2nd and 3rd order effects nobody talks about.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch11-business-money.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #eab308, #facc15);">11</div>
+      <div class="ch-info">
+        <h3>Building AI Businesses & Making Money</h3>
+        <p>The $15.7 trillion opportunity. 30+ proven AI business models, pricing strategies, GTM playbooks, bootstrap vs. funded approaches, and real revenue numbers.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a class="ch-link" href="ch12-future-of-ai.html">
+      <div class="ch-num" style="background: linear-gradient(135deg, #a855f7, #c084fc);">12</div>
+      <div class="ch-info">
+        <h3>The Future of AI — Next 3 Decades</h3>
+        <p>AGI timelines, consciousness, AI regulation, the singularity debate, job market evolution, human-AI collaboration, and what the world looks like in 2030, 2040, 2055.</p>
+      </div>
+      <span class="ch-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; 2026</p>
+  <p style="margin-top: 4px;">12 Chapters &bull; From Foundations to Future &bull; Comprehensive &bull; Practical &bull; Free</p>
+</footer>
+
+</body>
+</html>

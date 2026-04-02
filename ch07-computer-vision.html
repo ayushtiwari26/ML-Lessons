@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7: Computer Vision — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a class="active" href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 07</div>
+  <h1>Computer Vision</h1>
+  <p class="ch-subtitle">Teaching machines to see — from image classification and object detection to image generation and multimodal AI. The visual intelligence revolution.</p>
+</div>
+
+<div class="content">
+
+<h2>How Computers See Images</h2>
+
+<p>To a computer, an image is a 3D array of numbers: <strong>Height × Width × Channels</strong>. A 224×224 color image is a grid of 224 × 224 × 3 = <strong>150,528 numbers</strong>, each between 0–255.</p>
+
+<div class="ascii-diagram">
+<pre>
+  A 4×4 grayscale image          A 4×4 color (RGB) image
+
+  ┌───┬───┬───┬───┐            Red Channel    Green Channel   Blue Channel
+  │120│130│140│135│            ┌───┬───┬──┐    ┌───┬───┬──┐   ┌───┬───┬──┐
+  │110│200│210│125│            │200│ 50│ 30│    │ 10│180│ 20│  │ 30│ 20│220│
+  │105│190│220│130│            │180│ 40│ 25│    │ 15│170│ 35│  │ 25│ 15│200│
+  │100│115│125│120│            └───┴───┴──┘    └───┴───┴──┘   └───┴───┴──┘
+  └───┴───┴───┴───┘
+                               Image shape: (height, width, 3)
+  Shape: (4, 4, 1)              The 3 channels combine to create every color
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Working with Images</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
+
+<span class="cm"># Load an image</span>
+img = Image.open(<span class="str">"photo.jpg"</span>)
+arr = np.array(img)
+<span class="fn">print</span>(<span class="str">f"Shape: {arr.shape}"</span>)    <span class="cm"># e.g., (480, 640, 3)</span>
+<span class="fn">print</span>(<span class="str">f"Dtype: {arr.dtype}"</span>)    <span class="cm"># uint8 (0-255)</span>
+<span class="fn">print</span>(<span class="str">f"Pixel [0,0]: {arr[0,0]}"</span>) <span class="cm"># e.g., [142, 168, 195] = RGB</span>
+
+<span class="cm"># Normalize for neural network (0-1 range)</span>
+img_normalized = arr.astype(np.float32) / <span class="num">255.0</span>
+
+<span class="cm"># Resize for model input</span>
+img_resized = img.resize((<span class="num">224</span>, <span class="num">224</span>))  <span class="cm"># Standard input size</span></code></pre>
+</div>
+
+<h2>The Five Tasks of Computer Vision</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>1. Image Classification</h4>
+    <p><strong>"What is in this image?"</strong><br>Input: image → Output: label<br>"This is a cat" (93% confidence)</p>
+  </div>
+  <div class="card">
+    <h4>2. Object Detection</h4>
+    <p><strong>"Where are the objects?"</strong><br>Input: image → Output: bounding boxes + labels<br>Car at (x, y, w, h), Person at (x, y, w, h)</p>
+  </div>
+  <div class="card">
+    <h4>3. Semantic Segmentation</h4>
+    <p><strong>"What is each pixel?"</strong><br>Input: image → Output: per-pixel labels<br>Every pixel labeled as road, car, sky, person, etc.</p>
+  </div>
+  <div class="card">
+    <h4>4. Instance Segmentation</h4>
+    <p><strong>"Which specific object owns each pixel?"</strong><br>Person #1 pixels, Person #2 pixels, Car #1 pixels — each object a separate mask.</p>
+  </div>
+  <div class="card">
+    <h4>5. Image Generation</h4>
+    <p><strong>"Create a new image"</strong><br>Text → Image (DALL-E, Stable Diffusion)<br>Image → Image (style transfer, super-resolution)</p>
+  </div>
+</div>
+
+<h3>Image Classification with Transfer Learning</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — Image Classification (PyTorch + ResNet)</div>
+<pre><code><span class="kw">import</span> torch
+<span class="kw">from</span> torchvision <span class="kw">import</span> models, transforms
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
+
+<span class="cm"># Load pre-trained model</span>
+model = models.resnet50(weights=<span class="str">'IMAGENET1K_V2'</span>)
+model.eval()
+
+<span class="cm"># Preprocessing pipeline</span>
+preprocess = transforms.Compose([
+    transforms.Resize(<span class="num">256</span>),
+    transforms.CenterCrop(<span class="num">224</span>),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[<span class="num">0.485</span>, <span class="num">0.456</span>, <span class="num">0.406</span>],
+                         std=[<span class="num">0.229</span>, <span class="num">0.224</span>, <span class="num">0.225</span>]),
+])
+
+<span class="cm"># Classify an image</span>
+img = Image.open(<span class="str">"cat.jpg"</span>)
+input_tensor = preprocess(img).unsqueeze(<span class="num">0</span>)  <span class="cm"># Add batch dim</span>
+
+<span class="kw">with</span> torch.no_grad():
+    output = model(input_tensor)
+    probs = torch.nn.functional.softmax(output[<span class="num">0</span>], dim=<span class="num">0</span>)
+
+<span class="cm"># Top 5 predictions</span>
+top5_prob, top5_idx = torch.topk(probs, <span class="num">5</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">f"{top5_prob[i].item():.1%} - Class {top5_idx[i].item()}"</span>)
+<span class="cm"># 92.3% - tabby cat</span>
+<span class="cm">#  4.1% - Egyptian cat</span>
+<span class="cm">#  1.8% - tiger cat</span></code></pre>
+</div>
+
+<h3>Object Detection with YOLO</h3>
+
+<div class="callout note">
+  <div class="callout-title">🎯 YOLO = "You Only Look Once"</div>
+  <p>YOLO is the most popular real-time object detection model. It processes the entire image in a single pass (unlike older methods that scan with sliding windows). YOLOv8 can detect 80+ object categories at 30+ FPS.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Object Detection with YOLOv8</div>
+<pre><code><span class="kw">from</span> ultralytics <span class="kw">import</span> YOLO
+
+<span class="cm"># Load YOLOv8 (pre-trained on COCO: 80 object classes)</span>
+model = YOLO(<span class="str">'yolov8n.pt'</span>)  <span class="cm"># 'n' = nano (fastest), 'x' = extra large (most accurate)</span>
+
+<span class="cm"># Detect objects in an image</span>
+results = model(<span class="str">"street_scene.jpg"</span>)
+
+<span class="cm"># Process results</span>
+<span class="kw">for</span> result <span class="kw">in</span> results:
+    <span class="kw">for</span> box <span class="kw">in</span> result.boxes:
+        cls = result.names[<span class="fn">int</span>(box.cls)]  <span class="cm"># Class name</span>
+        conf = box.conf.item()             <span class="cm"># Confidence</span>
+        x1, y1, x2, y2 = box.xyxy[<span class="num">0</span>]      <span class="cm"># Bounding box</span>
+        <span class="fn">print</span>(<span class="str">f"{cls}: {conf:.1%} at [{x1:.0f},{y1:.0f},{x2:.0f},{y2:.0f}]"</span>)
+
+<span class="cm"># Save image with drawn bounding boxes</span>
+results[<span class="num">0</span>].save(<span class="str">"detected.jpg"</span>)
+
+<span class="cm"># Train on YOUR custom data (e.g., manufacturing defects)</span>
+<span class="cm"># model.train(data='my_defects.yaml', epochs=50, imgsz=640)</span></code></pre>
+</div>
+
+<h2>Generative Vision AI</h2>
+
+<h3>How Diffusion Models Work (DALL-E, Stable Diffusion, Midjourney)</h3>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div><strong>Forward process</strong>: Gradually add noise to a real image until it's pure static</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div><strong>Train model</strong>: Learn to predict and remove the noise at each step</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div><strong>Generation</strong>: Start from pure noise → iteratively denoise → get a realistic image</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div><strong>Text conditioning</strong>: Guide the denoising process with a text prompt to steer the output</div>
+  </div>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Text-to-Image with Stable Diffusion</div>
+<pre><code><span class="kw">from</span> diffusers <span class="kw">import</span> StableDiffusionPipeline
+<span class="kw">import</span> torch
+
+<span class="cm"># Load Stable Diffusion model</span>
+pipe = StableDiffusionPipeline.from_pretrained(
+    <span class="str">"stabilityai/stable-diffusion-xl-base-1.0"</span>,
+    torch_dtype=torch.float16
+).to(<span class="str">"cuda"</span>)
+
+<span class="cm"># Generate an image from text</span>
+prompt = <span class="str">"A futuristic factory floor with robotic arms, photorealistic, 4K"</span>
+image = pipe(
+    prompt,
+    num_inference_steps=<span class="num">30</span>,   <span class="cm"># More steps = better quality</span>
+    guidance_scale=<span class="num">7.5</span>,       <span class="cm"># How closely to follow prompt</span>
+).images[<span class="num">0</span>]
+
+image.save(<span class="str">"factory_ai.png"</span>)</code></pre>
+</div>
+
+<h2>Vision Transformers (ViT) — CNNs Meet Attention</h2>
+
+<p>Vision Transformers split an image into patches (e.g., 16×16 pixel squares) and treat each patch like a "word" in a sequence. Then apply the same transformer architecture used in NLP.</p>
+
+<div class="ascii-diagram">
+<pre>
+  Image (224×224)
+       │
+  ┌────────────────┐
+  │ Split into      │  14×14 = 196 patches of 16×16 pixels
+  │ 196 patches     │
+  └────────────────┘
+       │
+  ┌────────────────┐
+  │ Linear embed    │  Each patch → a vector (like a word embedding)
+  │ + position      │
+  └────────────────┘
+       │
+  ┌────────────────┐
+  │ Transformer     │  12 layers of self-attention
+  │ Encoder         │  Each patch attends to every other patch
+  │ (×12 layers)    │
+  └────────────────┘
+       │
+  ┌────────────────┐
+  │ Classification  │  [CLS] token → class prediction
+  │ Head            │
+  └────────────────┘
+</pre>
+</div>
+
+<h2>Real-World CV Applications</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Industry</th><th>Application</th><th>Model Type</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Manufacturing</strong></td><td>Defect detection on production line</td><td>Classification / Detection</td><td>99.5% accuracy, 10× faster than humans</td></tr>
+      <tr><td><strong>Healthcare</strong></td><td>X-ray/CT scan analysis</td><td>Classification</td><td>Matches radiologist accuracy</td></tr>
+      <tr><td><strong>Autonomous Vehicles</strong></td><td>Pedestrian/vehicle/sign detection</td><td>Detection + Segmentation</td><td>Real-time at 30+ FPS</td></tr>
+      <tr><td><strong>Retail</strong></td><td>Visual search, try-on</td><td>Embedding similarity</td><td>"Find similar products" from photo</td></tr>
+      <tr><td><strong>Agriculture</strong></td><td>Crop disease identification</td><td>Classification</td><td>Early detection via drone imagery</td></tr>
+      <tr><td><strong>Security</strong></td><td>Face recognition, anomaly detection</td><td>Detection + Recognition</td><td>Controversial — privacy concerns</td></tr>
+      <tr><td><strong>Creative</strong></td><td>AI art, design prototyping</td><td>Diffusion models</td><td>Generate concepts in seconds</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Practical Advice for CV Projects</div>
+  <ul>
+    <li><strong>Always start with transfer learning</strong> — pre-trained ResNet/ViT + fine-tune on your data</li>
+    <li><strong>Data augmentation is essential</strong> — flips, rotations, crops, color jitter. Especially with small datasets.</li>
+    <li><strong>Label quality > quantity</strong> — 1,000 well-labeled images beats 10,000 poorly labeled ones</li>
+    <li><strong>Use YOLO for detection tasks</strong> — it's fast, accurate, and extremely easy to train on custom data</li>
+    <li><strong>Test in real conditions</strong> — lab accuracy ≠ production accuracy (lighting, angles, blur)</li>
+  </ul>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 7 — Key Takeaways</h4>
+  <ul>
+    <li>Images are just arrays of numbers — <strong>Height × Width × Channels</strong></li>
+    <li>5 core tasks: <strong>Classification, Detection, Segmentation, Instance Seg, Generation</strong></li>
+    <li><strong>CNNs</strong> = convolutional filters that detect visual features hierarchically (edges → textures → objects)</li>
+    <li><strong>Vision Transformers</strong> = split image into patches, use self-attention (increasingly dominant)</li>
+    <li><strong>YOLO</strong> is the go-to for real-time object detection — easy to train on custom data</li>
+    <li><strong>Diffusion models</strong> (Stable Diffusion, DALL-E) generate images by learning to remove noise</li>
+    <li>Transfer learning + data augmentation = the practical recipe for most CV projects</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch06-nlp-llms.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">NLP & Large Language Models</span>
+  </a>
+  <a class="next" href="ch08-tools-frameworks.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">Tools, Frameworks & Infrastructure</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 7 of 12</p>
+</footer>
+
+</body>
+</html>

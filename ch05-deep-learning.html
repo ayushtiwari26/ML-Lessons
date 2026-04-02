@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5: Deep Learning & Neural Networks — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a class="active" href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 05</div>
+  <h1>Deep Learning & Neural Networks</h1>
+  <p class="ch-subtitle">From a single perceptron to 100-billion-parameter transformers — how neural networks work, how they learn, and why they've taken over AI.</p>
+</div>
+
+<div class="content">
+
+<h2>The Neuron: Building Block of Deep Learning</h2>
+
+<div class="analogy-box">
+  <h4>🧬 Biological Inspiration</h4>
+  <p>Your brain has ~86 billion neurons. Each receives signals from other neurons, processes them, and fires (or doesn't). An artificial neuron does the same: receive inputs, compute a weighted sum, apply an activation function, output a result.</p>
+</div>
+
+<div class="ascii-diagram">
+<pre>
+       inputs      weights
+      ┌──────┐    ┌──────┐
+  x₁ ─┤      ├─── w₁ ──┐
+      └──────┘          │
+      ┌──────┐          ▼
+  x₂ ─┤      ├─── w₂ ─→ Σ (weighted sum + bias) → σ(z) → output
+      └──────┘          ▲
+      ┌──────┐          │
+  x₃ ─┤      ├─── w₃ ──┘
+      └──────┘
+
+  z = w₁x₁ + w₂x₂ + w₃x₃ + b
+  output = activation(z)
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — A Single Neuron from Scratch</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">class</span> <span class="cls">Neuron</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, n_inputs):
+        self.weights = np.random.randn(n_inputs) * <span class="num">0.01</span>
+        self.bias = <span class="num">0.0</span>
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        <span class="cm"># Step 1: Weighted sum</span>
+        z = np.dot(self.weights, x) + self.bias
+        <span class="cm"># Step 2: Activation (ReLU)</span>
+        <span class="kw">return</span> <span class="fn">max</span>(<span class="num">0</span>, z)  <span class="cm"># ReLU: output z if positive, else 0</span>
+
+neuron = Neuron(n_inputs=<span class="num">3</span>)
+x = np.array([<span class="num">1.0</span>, <span class="num">2.0</span>, <span class="num">3.0</span>])
+output = neuron.forward(x)
+<span class="fn">print</span>(<span class="str">f"Neuron output: {output:.4f}"</span>)</code></pre>
+</div>
+
+<h2>Activation Functions — Adding Non-linearity</h2>
+
+<p>Without activation functions, a neural network is just linear regression (no matter how many layers). Activations let networks learn <strong>curves, not just straight lines</strong>.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Function</th><th>Formula</th><th>Range</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ReLU</strong></td><td>max(0, z)</td><td>[0, ∞)</td><td>Default for hidden layers. Fast, effective.</td></tr>
+      <tr><td><strong>Sigmoid</strong></td><td>1/(1+e⁻ᶻ)</td><td>(0, 1)</td><td>Binary classification output</td></tr>
+      <tr><td><strong>Tanh</strong></td><td>(eᶻ-e⁻ᶻ)/(eᶻ+e⁻ᶻ)</td><td>(-1, 1)</td><td>Hidden layers (better than sigmoid)</td></tr>
+      <tr><td><strong>Softmax</strong></td><td>eᶻⁱ / Σeᶻʲ</td><td>(0, 1), sums to 1</td><td>Multi-class classification output</td></tr>
+      <tr><td><strong>GELU</strong></td><td>z·Φ(z)</td><td>(-0.17, ∞)</td><td>Transformers (GPT, BERT). Smooth ReLU.</td></tr>
+      <tr><td><strong>Leaky ReLU</strong></td><td>max(0.01z, z)</td><td>(-∞, ∞)</td><td>Prevents "dying ReLU" problem</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Activation Functions</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">def</span> <span class="fn">relu</span>(z):       <span class="kw">return</span> np.maximum(<span class="num">0</span>, z)
+<span class="kw">def</span> <span class="fn">sigmoid</span>(z):    <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + np.exp(-z))
+<span class="kw">def</span> <span class="fn">tanh</span>(z):       <span class="kw">return</span> np.tanh(z)
+<span class="kw">def</span> <span class="fn">leaky_relu</span>(z): <span class="kw">return</span> np.where(z > <span class="num">0</span>, z, <span class="num">0.01</span> * z)
+
+<span class="kw">def</span> <span class="fn">softmax</span>(z):
+    exp_z = np.exp(z - np.max(z))
+    <span class="kw">return</span> exp_z / exp_z.sum()
+
+z = np.array([-<span class="num">2</span>, -<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>])
+<span class="fn">print</span>(<span class="str">f"ReLU:    {relu(z)}"</span>)       <span class="cm"># [0, 0, 0, 1, 2]</span>
+<span class="fn">print</span>(<span class="str">f"Sigmoid: {sigmoid(z)}"</span>)    <span class="cm"># [0.12, 0.27, 0.50, 0.73, 0.88]</span></code></pre>
+</div>
+
+<h2>From One Neuron to a Network</h2>
+
+<p>Stack neurons in layers, connect every neuron to every neuron in the next layer → <strong>Multi-Layer Perceptron (MLP)</strong>, the simplest deep network.</p>
+
+<div class="ascii-diagram">
+<pre>
+  INPUT LAYER      HIDDEN LAYER 1     HIDDEN LAYER 2      OUTPUT LAYER
+  (features)        (128 neurons)      (64 neurons)        (classes)
+
+     ○ ──────────── ○                   ○                   ○
+     ○ ──────────── ○ ────────────── ○                   
+     ○ ──────────── ○                   ○ ────────────── ○
+     ○ ──────────── ○ ────────────── ○                   
+                     ○                   ○ ────────────── ○
+                     ○ ────────────── ○
+                     ○                   ○
+
+  x = [features]  → h₁ = ReLU(W₁x+b₁) → h₂ = ReLU(W₂h₁+b₂) → ŷ = softmax(W₃h₂+b₃)
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Neural Network from Scratch (NumPy only)</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">class</span> <span class="cls">SimpleNeuralNetwork</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, input_size, hidden_size, output_size):
+        <span class="cm"># Xavier initialization</span>
+        self.W1 = np.random.randn(input_size, hidden_size) * np.sqrt(<span class="num">2</span>/input_size)
+        self.b1 = np.zeros(hidden_size)
+        self.W2 = np.random.randn(hidden_size, output_size) * np.sqrt(<span class="num">2</span>/hidden_size)
+        self.b2 = np.zeros(output_size)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, X):
+        <span class="cm"># Layer 1: Input → Hidden</span>
+        self.z1 = X @ self.W1 + self.b1
+        self.a1 = np.maximum(<span class="num">0</span>, self.z1)  <span class="cm"># ReLU</span>
+        <span class="cm"># Layer 2: Hidden → Output</span>
+        self.z2 = self.a1 @ self.W2 + self.b2
+        <span class="cm"># Softmax for classification</span>
+        exp_z = np.exp(self.z2 - np.max(self.z2, axis=<span class="num">1</span>, keepdims=<span class="kw">True</span>))
+        self.probs = exp_z / exp_z.sum(axis=<span class="num">1</span>, keepdims=<span class="kw">True</span>)
+        <span class="kw">return</span> self.probs
+
+    <span class="kw">def</span> <span class="fn">backward</span>(self, X, y, lr=<span class="num">0.01</span>):
+        n = X.shape[<span class="num">0</span>]
+        <span class="cm"># One-hot encode labels</span>
+        y_onehot = np.zeros_like(self.probs)
+        y_onehot[np.arange(n), y] = <span class="num">1</span>
+
+        <span class="cm"># Output layer gradient</span>
+        dz2 = (self.probs - y_onehot) / n
+        dW2 = self.a1.T @ dz2
+        db2 = dz2.sum(axis=<span class="num">0</span>)
+
+        <span class="cm"># Hidden layer gradient (chain rule!)</span>
+        da1 = dz2 @ self.W2.T
+        dz1 = da1 * (self.z1 > <span class="num">0</span>)  <span class="cm"># ReLU derivative</span>
+        dW1 = X.T @ dz1
+        db1 = dz1.sum(axis=<span class="num">0</span>)
+
+        <span class="cm"># Update weights (gradient descent)</span>
+        self.W2 -= lr * dW2
+        self.b2 -= lr * db2
+        self.W1 -= lr * dW1
+        self.b1 -= lr * db1
+
+<span class="cm"># Train on iris data</span>
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+iris = load_iris()
+X = StandardScaler().fit_transform(iris.data)
+y = iris.target
+
+nn = SimpleNeuralNetwork(input_size=<span class="num">4</span>, hidden_size=<span class="num">16</span>, output_size=<span class="num">3</span>)
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">500</span>):
+    probs = nn.forward(X)
+    nn.backward(X, y, lr=<span class="num">0.1</span>)
+    <span class="kw">if</span> epoch % <span class="num">100</span> == <span class="num">0</span>:
+        loss = -np.log(probs[np.arange(<span class="fn">len</span>(y)), y]).mean()
+        acc = (probs.argmax(axis=<span class="num">1</span>) == y).mean()
+        <span class="fn">print</span>(<span class="str">f"Epoch {epoch}: Loss={loss:.4f}, Accuracy={acc:.1%}"</span>)
+<span class="cm"># Epoch 0:   Loss=1.2840, Accuracy=33.3%</span>
+<span class="cm"># Epoch 200: Loss=0.1521, Accuracy=97.3%</span>
+<span class="cm"># Epoch 400: Loss=0.0684, Accuracy=98.0%</span></code></pre>
+</div>
+
+<h2>Backpropagation — How Networks Learn</h2>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div><strong>Forward Pass</strong> — Feed input through all layers to get prediction</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div><strong>Compute Loss</strong> — Measure how wrong the prediction was (cross-entropy, MSE)</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div><strong>Backward Pass</strong> — Use chain rule to compute gradients of loss w.r.t. every weight</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div><strong>Update Weights</strong> — Adjust weights in the direction that reduces loss (gradient descent)</div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div><strong>Repeat</strong> — Iterate until loss converges (thousands or millions of iterations)</div>
+  </div>
+</div>
+
+<h2>Key Architectures</h2>
+
+<h3>Convolutional Neural Networks (CNNs) — For Images</h3>
+
+<p>CNNs use <strong>filters/kernels</strong> that slide across the image, detecting features like edges, textures, shapes, and eventually whole objects.</p>
+
+<div class="ascii-diagram">
+<pre>
+  Input Image (224×224×3)
+       │
+       ▼
+  ┌─────────────────┐
+  │  Conv Layer 1    │  32 filters, 3×3  →  Detect edges
+  │  + ReLU + Pool   │  Output: 112×112×32
+  └─────────────────┘
+       │
+  ┌─────────────────┐
+  │  Conv Layer 2    │  64 filters, 3×3  →  Detect textures
+  │  + ReLU + Pool   │  Output: 56×56×64
+  └─────────────────┘
+       │
+  ┌─────────────────┐
+  │  Conv Layer 3    │  128 filters, 3×3 →  Detect parts (eyes, wheels)
+  │  + ReLU + Pool   │  Output: 28×28×128
+  └─────────────────┘
+       │
+  ┌─────────────────┐
+  │  Flatten → Dense │  Classification head
+  │  Softmax         │  Output: [cat: 0.92, dog: 0.07, bird: 0.01]
+  └─────────────────┘
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — CNN with PyTorch</div>
+<pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="cls">SimpleCNN</span>(nn.Module):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, num_classes=<span class="num">10</span>):
+        <span class="fn">super</span>().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(<span class="num">3</span>, <span class="num">32</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>),   <span class="cm"># 3 channels → 32</span>
+            nn.ReLU(),
+            nn.MaxPool2d(<span class="num">2</span>),                                <span class="cm"># Halve spatial dims</span>
+            nn.Conv2d(<span class="num">32</span>, <span class="num">64</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>),  <span class="cm"># 32 → 64 channels</span>
+            nn.ReLU(),
+            nn.MaxPool2d(<span class="num">2</span>),
+            nn.Conv2d(<span class="num">64</span>, <span class="num">128</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>), <span class="cm"># 64 → 128 channels</span>
+            nn.ReLU(),
+            nn.AdaptiveAvgPool2d(<span class="num">1</span>),                        <span class="cm"># Global average pool</span>
+        )
+        self.classifier = nn.Linear(<span class="num">128</span>, num_classes)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(self, x):
+        x = self.features(x)
+        x = x.flatten(<span class="num">1</span>)            <span class="cm"># (batch, 128)</span>
+        x = self.classifier(x)       <span class="cm"># (batch, num_classes)</span>
+        <span class="kw">return</span> x
+
+model = SimpleCNN(num_classes=<span class="num">10</span>)
+dummy_input = torch.randn(<span class="num">1</span>, <span class="num">3</span>, <span class="num">224</span>, <span class="num">224</span>)
+output = model(dummy_input)
+<span class="fn">print</span>(<span class="str">f"Output shape: {output.shape}"</span>)  <span class="cm"># torch.Size([1, 10])</span></code></pre>
+</div>
+
+<h3>Recurrent Neural Networks (RNNs) — For Sequences</h3>
+
+<p>RNNs process data one step at a time, maintaining a "memory" (hidden state) of what they've seen before. Used for time series, text, and any sequential data.</p>
+
+<div class="ascii-diagram">
+<pre>
+  "The  cat  sat  on   the  mat"
+    │    │    │    │    │    │
+    ▼    ▼    ▼    ▼    ▼    ▼
+   ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐
+   │h₁│→│h₂│→│h₃│→│h₄│→│h₅│→│h₆│→ final hidden state
+   └──┘ └──┘ └──┘ └──┘ └──┘ └──┘    (summary of whole sentence)
+
+  Each step: hₜ = tanh(Wₕhₜ₋₁ + Wₓxₜ + b)
+  Problem: Long sequences → vanishing gradients (forgets early words)
+  Solution: LSTM and GRU gates control information flow
+</pre>
+</div>
+
+<h3>The Transformer — The Architecture That Changed Everything</h3>
+
+<div class="callout important">
+  <div class="callout-title">⚡ The Most Important Architecture in Modern AI</div>
+  <p>Transformers (2017) replaced RNNs by using <strong>self-attention</strong> — allowing every word to directly attend to every other word, regardless of distance. This enables <strong>parallelization</strong> (unlike sequential RNNs) and captures long-range dependencies. GPT, BERT, DALL-E, Whisper, Vision Transformers — ALL are transformers.</p>
+</div>
+
+<div class="ascii-diagram">
+<pre>
+  TRANSFORMER ARCHITECTURE (simplified)
+
+  Input: "The cat sat on the mat"
+              │
+         ┌────────────┐
+         │  Embedding  │  Convert words → vectors
+         └────────────┘
+              │
+         ┌────────────┐
+         │  Positional │  Add position information
+         │  Encoding   │  (transformers have no concept of order otherwise)
+         └────────────┘
+              │
+    ┌─────────────────────┐
+    │   SELF-ATTENTION    │  Every word attends to every other word
+    │                     │  "cat" attends strongly to "sat" and "mat"
+    │  Q = XWq  K = XWk   │  Query, Key, Value matrices
+    │  V = XWv             │
+    │  Att = softmax(QKᵀ/√d)V │
+    └─────────────────────┘
+              │
+    ┌─────────────────────┐
+    │  FEED-FORWARD       │  Two linear layers + activation
+    │  FFN(x) = W₂·ReLU(W₁x + b₁) + b₂  │
+    └─────────────────────┘
+              │
+         (Repeat N times — 12 layers for BERT, 96 for GPT-4)
+              │
+         ┌────────────┐
+         │   Output    │  Next word prediction, classification, etc.
+         └────────────┘
+</pre>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Self-Attention Mechanism</div>
+<pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn.functional <span class="kw">as</span> F
+
+<span class="kw">def</span> <span class="fn">self_attention</span>(X, d_k):
+    <span class="cm">"""
+    X: (batch, seq_len, d_model) — input embeddings
+    Returns: (batch, seq_len, d_model) — attention-weighted output
+    """</span>
+    <span class="cm"># Linear projections</span>
+    Q = X @ torch.randn(X.size(-<span class="num">1</span>), d_k)  <span class="cm"># Queries</span>
+    K = X @ torch.randn(X.size(-<span class="num">1</span>), d_k)  <span class="cm"># Keys</span>
+    V = X @ torch.randn(X.size(-<span class="num">1</span>), d_k)  <span class="cm"># Values</span>
+
+    <span class="cm"># Attention scores: how much each word attends to each other word</span>
+    scores = (Q @ K.transpose(-<span class="num">2</span>, -<span class="num">1</span>)) / (d_k ** <span class="num">0.5</span>)
+    attention_weights = F.softmax(scores, dim=-<span class="num">1</span>)
+
+    <span class="cm"># Weighted sum of values</span>
+    output = attention_weights @ V
+    <span class="kw">return</span> output, attention_weights
+
+<span class="cm"># Example: 1 sentence, 6 words, 64-dim embeddings</span>
+X = torch.randn(<span class="num">1</span>, <span class="num">6</span>, <span class="num">64</span>)
+output, weights = self_attention(X, d_k=<span class="num">64</span>)
+<span class="fn">print</span>(<span class="str">f"Output shape: {output.shape}"</span>)    <span class="cm"># (1, 6, 64)</span>
+<span class="fn">print</span>(<span class="str">f"Attention shape: {weights.shape}"</span>) <span class="cm"># (1, 6, 6) — 6×6 attention matrix</span></code></pre>
+</div>
+
+<h2>Training Deep Networks — Practical Tips</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Technique</th><th>What It Does</th><th>When to Use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Batch Normalization</strong></td><td>Normalizes activations between layers</td><td>CNNs, faster training</td></tr>
+      <tr><td><strong>Layer Normalization</strong></td><td>Normalizes across features per sample</td><td>Transformers, RNNs</td></tr>
+      <tr><td><strong>Dropout</strong></td><td>Randomly zeros neurons during training</td><td>Prevent overfitting</td></tr>
+      <tr><td><strong>Learning Rate Schedule</strong></td><td>Decrease LR over training</td><td>Always helps</td></tr>
+      <tr><td><strong>Adam Optimizer</strong></td><td>Adaptive learning rates per parameter</td><td>Default choice for most tasks</td></tr>
+      <tr><td><strong>Weight Decay</strong></td><td>L2 regularization on weights</td><td>Prevent overfitting</td></tr>
+      <tr><td><strong>Data Augmentation</strong></td><td>Random transforms on training data</td><td>Images, limited data</td></tr>
+      <tr><td><strong>Transfer Learning</strong></td><td>Start from pretrained model</td><td>Almost always (see below)</td></tr>
+      <tr><td><strong>Gradient Clipping</strong></td><td>Cap gradient magnitude</td><td>RNNs, unstable training</td></tr>
+      <tr><td><strong>Mixed Precision</strong></td><td>Use FP16 for speed, FP32 for precision</td><td>Large models, GPU training</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Transfer Learning — The Game Changer</h2>
+
+<div class="callout important">
+  <div class="callout-title">🔄 Why Train from Scratch When You Can Stand on Giants' Shoulders?</div>
+  <p><strong>Transfer learning</strong> = Take a model pre-trained on millions of images/documents, then fine-tune it on your small dataset. A model trained on ImageNet (14M images) already knows edges, textures, shapes. You just teach it your specific task.</p>
+  <ul>
+    <li><strong>Without transfer learning:</strong> Need 100,000+ images, days of training on GPUs</li>
+    <li><strong>With transfer learning:</strong> Need 100–1,000 images, minutes of training</li>
+  </ul>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Transfer Learning with PyTorch (Fine-tune ResNet)</div>
+<pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="kw">from</span> torchvision <span class="kw">import</span> models
+
+<span class="cm"># Load a pre-trained ResNet-50 (trained on ImageNet - 1000 classes)</span>
+model = models.resnet50(weights=<span class="str">'IMAGENET1K_V2'</span>)
+
+<span class="cm"># Freeze all layers (don't update their weights)</span>
+<span class="kw">for</span> param <span class="kw">in</span> model.parameters():
+    param.requires_grad = <span class="kw">False</span>
+
+<span class="cm"># Replace the final classification layer for YOUR task</span>
+num_my_classes = <span class="num">5</span>  <span class="cm"># e.g., 5 types of manufacturing defects</span>
+model.fc = nn.Sequential(
+    nn.Linear(<span class="num">2048</span>, <span class="num">256</span>),
+    nn.ReLU(),
+    nn.Dropout(<span class="num">0.3</span>),
+    nn.Linear(<span class="num">256</span>, num_my_classes)
+)
+
+<span class="cm"># Only the new layers will be trained!</span>
+optimizer = torch.optim.Adam(model.fc.parameters(), lr=<span class="num">1e-3</span>)
+
+<span class="fn">print</span>(<span class="str">f"Total params: {sum(p.numel() for p in model.parameters()):,}"</span>)
+<span class="fn">print</span>(<span class="str">f"Trainable:    {sum(p.numel() for p in model.parameters() if p.requires_grad):,}"</span>)
+<span class="cm"># Total params: 23,917,829</span>
+<span class="cm"># Trainable:    526,597  (only 2.2% of the network!)</span></code></pre>
+</div>
+
+<h2>Milestone Models That Defined Deep Learning</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Model</th><th>Year</th><th>Type</th><th>Parameters</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AlexNet</strong></td><td>2012</td><td>CNN</td><td>60M</td><td>Proved deep learning works at scale</td></tr>
+      <tr><td><strong>VGGNet</strong></td><td>2014</td><td>CNN</td><td>138M</td><td>Deeper is better (16–19 layers)</td></tr>
+      <tr><td><strong>ResNet</strong></td><td>2015</td><td>CNN</td><td>25M</td><td>Skip connections → 152 layers (!)</td></tr>
+      <tr><td><strong>BERT</strong></td><td>2018</td><td>Transformer</td><td>340M</td><td>Bidirectional NLP, fine-tuning paradigm</td></tr>
+      <tr><td><strong>GPT-2</strong></td><td>2019</td><td>Transformer</td><td>1.5B</td><td>Autoregressive text generation</td></tr>
+      <tr><td><strong>GPT-3</strong></td><td>2020</td><td>Transformer</td><td>175B</td><td>Few-shot learning, prompt engineering</td></tr>
+      <tr><td><strong>DALL-E 2</strong></td><td>2022</td><td>Diffusion</td><td>3.5B</td><td>Text-to-image generation</td></tr>
+      <tr><td><strong>GPT-4</strong></td><td>2023</td><td>Transformer</td><td>~1.8T*</td><td>Multimodal, near-human reasoning</td></tr>
+      <tr><td><strong>Llama 3</strong></td><td>2024</td><td>Transformer</td><td>70B</td><td>Open-source competitive with proprietary</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 5 — Key Takeaways</h4>
+  <ul>
+    <li>A <strong>neuron</strong> = weighted sum + activation function. Stack them → neural network.</li>
+    <li><strong>ReLU</strong> is the default activation. <strong>Softmax</strong> for multi-class output. <strong>Sigmoid</strong> for binary.</li>
+    <li><strong>Backpropagation</strong> = chain rule applied through the entire network to compute gradients.</li>
+    <li><strong>CNNs</strong> for images (convolutional filters detect visual features hierarchically).</li>
+    <li><strong>Transformers</strong> for text/general (self-attention lets every token attend to every other).</li>
+    <li><strong>Transfer learning</strong> is the single most practical technique — pre-train big, fine-tune small.</li>
+    <li>Modern AI is dominated by <strong>scaling up</strong> transformers (more data, more parameters, more compute).</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch04-ml-fundamentals.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">ML Algorithms & Fundamentals</span>
+  </a>
+  <a class="next" href="ch06-nlp-llms.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">NLP & Large Language Models</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 5 of 12</p>
+</footer>
+
+</body>
+</html>

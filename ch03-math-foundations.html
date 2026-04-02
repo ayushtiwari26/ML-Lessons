@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: The Mathematics Behind ML — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a class="active" href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 03</div>
+  <h1>The Mathematics Behind ML</h1>
+  <p class="ch-subtitle">Only the math you actually need — linear algebra, calculus, probability, and statistics explained with intuition, visuals, and Python code. No PhD required.</p>
+</div>
+
+<div class="content">
+
+<div class="callout tip">
+  <div class="callout-title">💡 Don't Panic</div>
+  <p>You do NOT need to master all of mathematics to do ML. You need to understand ~20% of the math that drives ~80% of the algorithms. This chapter covers exactly that 20%. We'll build intuition first, formulas second.</p>
+</div>
+
+<h2>The Four Pillars of ML Math</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🔢 Linear Algebra</h4>
+    <p>The language of data. Vectors, matrices, and transformations. How your data is represented and manipulated inside every ML model.</p>
+  </div>
+  <div class="card">
+    <h4>📐 Calculus</h4>
+    <p>The engine of learning. Derivatives and gradients tell models which direction to adjust to make better predictions.</p>
+  </div>
+  <div class="card">
+    <h4>🎲 Probability</h4>
+    <p>The framework of uncertainty. ML models don't give certain answers — they give probabilistic ones. Understanding why requires probability.</p>
+  </div>
+  <div class="card">
+    <h4>📊 Statistics</h4>
+    <p>The science of data. Distributions, hypothesis tests, and metrics that help you evaluate whether your model actually works.</p>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<h2>Pillar 1: Linear Algebra</h2>
+<!-- ================================================== -->
+
+<h3>Scalars, Vectors, Matrices, and Tensors</h3>
+
+<p>Think of these as containers for numbers, arranged in increasing dimensions:</p>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Concept</th><th>Dimensions</th><th>Example</th><th>ML Usage</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scalar</strong></td><td>0 (single number)</td><td>Temperature: 98.6</td><td>Learning rate, loss value</td></tr>
+      <tr><td><strong>Vector</strong></td><td>1 (list of numbers)</td><td>[height, weight, age]</td><td>One data sample's features</td></tr>
+      <tr><td><strong>Matrix</strong></td><td>2 (grid of numbers)</td><td>Spreadsheet of patients</td><td>Entire dataset, weight matrices</td></tr>
+      <tr><td><strong>Tensor</strong></td><td>3+ (cube or higher)</td><td>Color image (H × W × 3)</td><td>Batches of images, 3D data</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Scalars, Vectors, Matrices, Tensors</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Scalar — a single number</span>
+learning_rate = <span class="num">0.001</span>
+
+<span class="cm"># Vector — a 1D array (one data sample)</span>
+patient = np.array([<span class="num">5.9</span>, <span class="num">170</span>, <span class="num">35</span>])  <span class="cm"># height, weight, age</span>
+
+<span class="cm"># Matrix — a 2D array (multiple samples)</span>
+dataset = np.array([
+    [<span class="num">5.9</span>, <span class="num">170</span>, <span class="num">35</span>],
+    [<span class="num">5.4</span>, <span class="num">130</span>, <span class="num">28</span>],
+    [<span class="num">6.1</span>, <span class="num">190</span>, <span class="num">42</span>]
+])
+<span class="fn">print</span>(dataset.shape)  <span class="cm"># (3, 3) → 3 patients, 3 features</span>
+
+<span class="cm"># Tensor — a 3D+ array (e.g., batch of color images)</span>
+images = np.random.rand(<span class="num">32</span>, <span class="num">224</span>, <span class="num">224</span>, <span class="num">3</span>)
+<span class="fn">print</span>(images.shape)  <span class="cm"># (32, 224, 224, 3) → 32 images, 224x224, RGB</span></code></pre>
+</div>
+
+<h3>Matrix Operations You Need</h3>
+
+<div class="callout note">
+  <div class="callout-title">🎯 Why This Matters</div>
+  <p>Every neural network is essentially: <strong>output = activation(weights × input + bias)</strong>. That "weights × input" is matrix multiplication. Understanding it intuitively means understanding how neural networks work.</p>
+</div>
+
+<h4>Dot Product (Vector × Vector)</h4>
+<p>Multiply corresponding elements and sum them up. Measures "similarity" between two vectors.</p>
+
+<div class="formula-box">
+  a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Dot Product</div>
+<pre><code>a = np.array([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>])
+b = np.array([<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>])
+
+<span class="cm"># Dot product: 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = 32</span>
+result = np.dot(a, b)
+<span class="fn">print</span>(result)  <span class="cm"># 32</span>
+
+<span class="cm"># In ML: This is how a single neuron computes its output</span>
+<span class="cm"># output = dot(weights, inputs) + bias</span>
+weights = np.array([<span class="num">0.5</span>, <span class="num">-0.3</span>, <span class="num">0.8</span>])
+inputs  = np.array([<span class="num">1.0</span>,  <span class="num">2.0</span>, <span class="num">0.5</span>])
+bias = <span class="num">0.1</span>
+neuron_output = np.dot(weights, inputs) + bias  <span class="cm"># 0.5 - 0.6 + 0.4 + 0.1 = 0.4</span></code></pre>
+</div>
+
+<h4>Matrix Multiplication</h4>
+<p>Rows of the first matrix dotted with columns of the second. Shape: (m×n) × (n×p) → (m×p).</p>
+
+<div class="code-block">
+  <div class="code-header">Python — Matrix Multiplication</div>
+<pre><code><span class="cm"># Dataset: 3 samples, 4 features each</span>
+X = np.random.rand(<span class="num">3</span>, <span class="num">4</span>)
+
+<span class="cm"># Weights: 4 features → 2 outputs (e.g., 2 classes)</span>
+W = np.random.rand(<span class="num">4</span>, <span class="num">2</span>)
+
+<span class="cm"># Forward pass: (3×4) × (4×2) = (3×2)</span>
+output = X @ W  <span class="cm"># or np.matmul(X, W)</span>
+<span class="fn">print</span>(output.shape)  <span class="cm"># (3, 2) → 3 samples, 2 predictions each</span>
+
+<span class="cm"># This is EXACTLY what happens in a neural network layer!</span></code></pre>
+</div>
+
+<h4>Transpose</h4>
+<p>Flip rows and columns. Shape (m×n) → (n×m).</p>
+
+<div class="code-block">
+  <div class="code-header">Python — Transpose</div>
+<pre><code>A = np.array([[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>],
+              [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]])
+<span class="fn">print</span>(A.shape)    <span class="cm"># (2, 3)</span>
+<span class="fn">print</span>(A.T.shape)  <span class="cm"># (3, 2)</span>
+<span class="fn">print</span>(A.T)
+<span class="cm"># [[1 4]</span>
+<span class="cm">#  [2 5]</span>
+<span class="cm">#  [3 6]]</span></code></pre>
+</div>
+
+<h4>Norms (Measuring Vector Size)</h4>
+<div class="code-block">
+  <div class="code-header">Python — L1 and L2 Norms</div>
+<pre><code>v = np.array([<span class="num">3</span>, <span class="num">4</span>])
+
+<span class="cm"># L2 norm (Euclidean distance): √(3² + 4²) = 5</span>
+l2 = np.linalg.norm(v)  <span class="cm"># 5.0</span>
+
+<span class="cm"># L1 norm (Manhattan distance): |3| + |4| = 7</span>
+l1 = np.linalg.norm(v, ord=<span class="num">1</span>)  <span class="cm"># 7.0</span>
+
+<span class="cm"># In ML: L1 regularization → sparse models (Lasso)</span>
+<span class="cm">#        L2 regularization → small weights (Ridge)</span></code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Pillar 2: Calculus</h2>
+<!-- ================================================== -->
+
+<h3>Derivatives — "How Much Does Y Change When X Changes?"</h3>
+
+<div class="analogy-box">
+  <h4>🏔️ The Mountain Analogy</h4>
+  <p>Imagine you're standing on a mountain in dense fog. You can't see the valley (the optimal solution). But you CAN feel the slope under your feet. A <strong>derivative</strong> tells you the slope — how steeply the ground goes up or down. By always stepping downhill, you eventually reach the valley. This is <strong>gradient descent</strong>, the most important algorithm in all of ML.</p>
+</div>
+
+<div class="formula-box">
+  <strong>Derivative:</strong> f'(x) = lim[h→0] (f(x+h) - f(x)) / h<br><br>
+  <strong>Intuition:</strong> The rate of change at a single point. Positive = going up. Negative = going down. Zero = flat (minimum or maximum).
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Numerical Derivative</div>
+<pre><code><span class="kw">def</span> <span class="fn">f</span>(x):
+    <span class="kw">return</span> x**<span class="num">2</span> + <span class="num">3</span>*x + <span class="num">2</span>  <span class="cm"># A simple quadratic</span>
+
+<span class="kw">def</span> <span class="fn">derivative</span>(f, x, h=<span class="num">1e-7</span>):
+    <span class="kw">return</span> (f(x + h) - f(x)) / h
+
+<span class="cm"># At x=2: f'(x) = 2x + 3 = 7</span>
+<span class="fn">print</span>(derivative(f, <span class="num">2</span>))  <span class="cm"># ≈ 7.0</span>
+
+<span class="cm"># At x=-1.5: f'(x) = 0 → minimum!</span>
+<span class="fn">print</span>(derivative(f, <span class="num">-1.5</span>))  <span class="cm"># ≈ 0.0</span></code></pre>
+</div>
+
+<h3>Partial Derivatives & Gradients</h3>
+
+<p>When a function has multiple inputs (like a loss function with many weights), the <strong>gradient</strong> is a vector of all partial derivatives — one for each dimension.</p>
+
+<div class="formula-box">
+  <strong>Gradient:</strong> ∇f(x₁, x₂) = [∂f/∂x₁, ∂f/∂x₂]<br><br>
+  The gradient always points in the direction of <strong>steepest ascent</strong>. To minimize loss, go in the <strong>opposite direction</strong> (gradient descent).
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Gradient Descent from Scratch</div>
+<pre><code><span class="cm"># Minimize f(x) = (x - 3)² → minimum at x = 3</span>
+<span class="kw">def</span> <span class="fn">f</span>(x):
+    <span class="kw">return</span> (x - <span class="num">3</span>) ** <span class="num">2</span>
+
+<span class="kw">def</span> <span class="fn">gradient</span>(x):
+    <span class="kw">return</span> <span class="num">2</span> * (x - <span class="num">3</span>)  <span class="cm"># Analytical derivative</span>
+
+x = <span class="num">10.0</span>             <span class="cm"># Start far from minimum</span>
+learning_rate = <span class="num">0.1</span>  <span class="cm"># How big each step is</span>
+
+<span class="kw">for</span> step <span class="kw">in</span> <span class="fn">range</span>(<span class="num">50</span>):
+    grad = gradient(x)
+    x = x - learning_rate * grad  <span class="cm"># Take a step downhill</span>
+    <span class="kw">if</span> step % <span class="num">10</span> == <span class="num">0</span>:
+        <span class="fn">print</span>(<span class="str">f"Step {step}: x = {x:.4f}, f(x) = {f(x):.6f}"</span>)
+
+<span class="cm"># Step  0: x = 8.6000, f(x) = 31.360000</span>
+<span class="cm"># Step 10: x = 3.0872, f(x) = 0.007611</span>
+<span class="cm"># Step 20: x = 3.0010, f(x) = 0.000001</span>
+<span class="cm"># Step 30: x = 3.0000, f(x) = 0.000000  ← Found the minimum!</span></code></pre>
+</div>
+
+<h3>The Chain Rule — Backbone of Backpropagation</h3>
+
+<div class="callout important">
+  <div class="callout-title">⚡ This Is How Neural Networks Learn</div>
+  <p>The chain rule lets us compute: "How does changing weight #4,712 in layer 3 affect the final loss?" in a network with millions of weights. Without it, deep learning is impossible.</p>
+</div>
+
+<div class="formula-box">
+  <strong>Chain Rule:</strong> If z = f(g(x)), then dz/dx = dz/dg × dg/dx<br><br>
+  Multiply derivatives through each "link" of the chain. For neural networks with 100+ layers, chain rule is applied 100+ times.
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Chain Rule Example</div>
+<pre><code><span class="cm"># f(x) = (3x + 2)² → composed function</span>
+<span class="cm"># g(x) = 3x + 2    →  dg/dx = 3</span>
+<span class="cm"># f(g) = g²         →  df/dg = 2g</span>
+<span class="cm"># Chain rule: df/dx = df/dg × dg/dx = 2g × 3 = 6(3x + 2)</span>
+
+<span class="kw">def</span> <span class="fn">g</span>(x): <span class="kw">return</span> <span class="num">3</span>*x + <span class="num">2</span>
+<span class="kw">def</span> <span class="fn">f</span>(g_val): <span class="kw">return</span> g_val ** <span class="num">2</span>
+
+x = <span class="num">1.0</span>
+dg_dx = <span class="num">3</span>          <span class="cm"># derivative of g w.r.t. x</span>
+df_dg = <span class="num">2</span> * g(x)   <span class="cm"># derivative of f w.r.t. g = 2 × 5 = 10</span>
+df_dx = df_dg * dg_dx   <span class="cm"># chain rule: 10 × 3 = 30</span>
+<span class="fn">print</span>(<span class="str">f"df/dx at x=1: {df_dx}"</span>)  <span class="cm"># 30</span>
+
+<span class="cm"># Verify: f(x) = (3x+2)² = 9x²+12x+4 → f'(x) = 18x+12</span>
+<span class="cm"># At x=1: 18(1)+12 = 30 ✓</span></code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Pillar 3: Probability</h2>
+<!-- ================================================== -->
+
+<h3>Why Probability Matters in ML</h3>
+
+<p>ML models are fundamentally probabilistic. When a spam classifier says "95% spam," it's computing a probability. When a language model generates text, it's sampling from probability distributions over words.</p>
+
+<h3>Core Probability Concepts</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Concept</th><th>Formula</th><th>Intuition</th><th>ML Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>P(A)</strong></td><td>0 ≤ P(A) ≤ 1</td><td>Chance of event A happening</td><td>P(spam) = 0.3</td></tr>
+      <tr><td><strong>P(A|B)</strong></td><td>P(A∩B) / P(B)</td><td>Chance of A <em>given</em> B happened</td><td>P(spam | "free money")</td></tr>
+      <tr><td><strong>P(A∩B)</strong></td><td>P(A) × P(B|A)</td><td>Both A and B happen</td><td>P(rain AND cold)</td></tr>
+      <tr><td><strong>P(A∪B)</strong></td><td>P(A) + P(B) - P(A∩B)</td><td>A or B (or both) happen</td><td>P(cat OR dog in image)</td></tr>
+      <tr><td><strong>Independence</strong></td><td>P(A∩B) = P(A)×P(B)</td><td>A doesn't affect B</td><td>Naive Bayes assumption</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Bayes' Theorem — The Foundation of Probabilistic ML</h3>
+
+<div class="formula-box">
+  <strong>Bayes' Theorem:</strong><br><br>
+  P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis) / P(evidence)<br><br>
+  <strong>In plain English:</strong> Update your beliefs (prior → posterior) when you see new evidence.
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Bayes' Theorem: Medical Test Example</div>
+<pre><code><span class="cm"># Disease affects 1% of population</span>
+<span class="cm"># Test: 99% accurate for sick, 95% accurate for healthy</span>
+<span class="cm"># You test positive — what's the chance you're actually sick?</span>
+
+p_sick = <span class="num">0.01</span>             <span class="cm"># Prior: 1% have disease</span>
+p_healthy = <span class="num">0.99</span>          <span class="cm"># 99% are healthy</span>
+p_pos_given_sick = <span class="num">0.99</span>   <span class="cm"># Sensitivity (true positive rate)</span>
+p_pos_given_healthy = <span class="num">0.05</span> <span class="cm"># False positive rate</span>
+
+<span class="cm"># P(positive) = P(pos|sick)×P(sick) + P(pos|healthy)×P(healthy)</span>
+p_positive = p_pos_given_sick * p_sick + p_pos_given_healthy * p_healthy
+<span class="cm"># = 0.99×0.01 + 0.05×0.99 = 0.0099 + 0.0495 = 0.0594</span>
+
+<span class="cm"># Bayes' theorem</span>
+p_sick_given_pos = (p_pos_given_sick * p_sick) / p_positive
+<span class="fn">print</span>(<span class="str">f"P(sick|positive) = {p_sick_given_pos:.1%}"</span>)
+<span class="cm"># P(sick|positive) = 16.7%</span>
+<span class="cm"># Even with a 99% accurate test, only 16.7% of positives are real!</span>
+<span class="cm"># This is why Bayesian thinking is critical in ML evaluation.</span></code></pre>
+</div>
+
+<h3>Probability Distributions</h3>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>Normal (Gaussian)</h4>
+    <p>The "bell curve." Most natural phenomena follow it. Used in weight initialization, noise modeling, and feature scaling.</p>
+    <p><code>μ</code> = mean (center), <code>σ</code> = std dev (spread)</p>
+  </div>
+  <div class="card">
+    <h4>Bernoulli</h4>
+    <p>Single coin flip: success (1) or failure (0). Binary classification is a Bernoulli distribution.</p>
+    <p>P(X=1) = p, P(X=0) = 1-p</p>
+  </div>
+  <div class="card">
+    <h4>Categorical (Softmax)</h4>
+    <p>Multi-class generalization of Bernoulli. Used in classification: P(cat)=0.7, P(dog)=0.2, P(bird)=0.1</p>
+  </div>
+  <div class="card">
+    <h4>Uniform</h4>
+    <p>All values equally likely in a range. Used in random initialization, random search hyperparameter tuning.</p>
+  </div>
+</div>
+
+<div class="code-block">
+  <div class="code-header">Python — Sampling from Distributions</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Normal distribution (mean=0, std=1): weight initialization</span>
+weights = np.random.normal(<span class="num">0</span>, <span class="num">0.01</span>, size=(<span class="num">768</span>, <span class="num">512</span>))
+<span class="fn">print</span>(<span class="str">f"Weight mean: {weights.mean():.5f}, std: {weights.std():.5f}"</span>)
+
+<span class="cm"># Bernoulli: simulate coin flips (for dropout!)</span>
+dropout_mask = np.random.binomial(<span class="num">1</span>, <span class="num">0.8</span>, size=<span class="num">10</span>)  <span class="cm"># 80% keep</span>
+<span class="fn">print</span>(<span class="str">f"Dropout mask: {dropout_mask}"</span>)  <span class="cm"># e.g., [1 1 0 1 1 1 0 1 1 1]</span>
+
+<span class="cm"># Softmax: convert raw scores to probabilities</span>
+<span class="kw">def</span> <span class="fn">softmax</span>(x):
+    exp_x = np.exp(x - np.max(x))  <span class="cm"># Numerical stability trick</span>
+    <span class="kw">return</span> exp_x / exp_x.sum()
+
+logits = np.array([<span class="num">2.0</span>, <span class="num">1.0</span>, <span class="num">0.1</span>])
+probs = softmax(logits)
+<span class="fn">print</span>(<span class="str">f"Softmax probabilities: {probs}"</span>)
+<span class="cm"># [0.659, 0.242, 0.099] → sums to 1.0</span></code></pre>
+</div>
+
+<!-- ================================================== -->
+<h2>Pillar 4: Statistics</h2>
+<!-- ================================================== -->
+
+<h3>Descriptive Statistics</h3>
+
+<div class="code-block">
+  <div class="code-header">Python — Essential Statistics</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+data = np.array([<span class="num">23</span>, <span class="num">45</span>, <span class="num">12</span>, <span class="num">67</span>, <span class="num">34</span>, <span class="num">56</span>, <span class="num">78</span>, <span class="num">90</span>, <span class="num">11</span>, <span class="num">43</span>])
+
+<span class="cm"># Central Tendency</span>
+<span class="fn">print</span>(<span class="str">f"Mean:   {np.mean(data):.1f}"</span>)    <span class="cm"># 45.9 — average value</span>
+<span class="fn">print</span>(<span class="str">f"Median: {np.median(data):.1f}"</span>)  <span class="cm"># 44.0 — middle value (robust to outliers)</span>
+
+<span class="cm"># Spread</span>
+<span class="fn">print</span>(<span class="str">f"Std Dev: {np.std(data):.1f}"</span>)   <span class="cm"># 25.3 — how spread out</span>
+<span class="fn">print</span>(<span class="str">f"Variance: {np.var(data):.1f}"</span>) <span class="cm"># 640.5 — std² </span>
+
+<span class="cm"># Percentiles</span>
+<span class="fn">print</span>(<span class="str">f"25th percentile: {np.percentile(data, 25):.1f}"</span>)  <span class="cm"># 22.25</span>
+<span class="fn">print</span>(<span class="str">f"75th percentile: {np.percentile(data, 75):.1f}"</span>)  <span class="cm"># 64.25</span>
+
+<span class="cm"># Correlation (how two variables relate)</span>
+hours_studied = np.array([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>])
+exam_scores   = np.array([<span class="num">50</span>, <span class="num">55</span>, <span class="num">65</span>, <span class="num">70</span>, <span class="num">80</span>])
+correlation = np.corrcoef(hours_studied, exam_scores)[<span class="num">0</span>, <span class="num">1</span>]
+<span class="fn">print</span>(<span class="str">f"Correlation: {correlation:.3f}"</span>)  <span class="cm"># 0.991 — strong positive</span></code></pre>
+</div>
+
+<h3>Key Statistical Concepts for ML</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Concept</th><th>What It Tells You</th><th>ML Application</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mean</strong></td><td>Average value</td><td>Feature normalization, target baseline</td></tr>
+      <tr><td><strong>Variance</strong></td><td>How spread the data is</td><td>Feature selection (low variance = useless feature)</td></tr>
+      <tr><td><strong>Correlation</strong></td><td>Linear relationship between variables</td><td>Feature engineering, multicollinearity detection</td></tr>
+      <tr><td><strong>Covariance Matrix</strong></td><td>How all features relate to each other</td><td>PCA, Gaussian models</td></tr>
+      <tr><td><strong>Bias-Variance Tradeoff</strong></td><td>Underfitting vs. overfitting</td><td>Model selection, regularization</td></tr>
+      <tr><td><strong>Confidence Interval</strong></td><td>Range of plausible values</td><td>Model evaluation uncertainty</td></tr>
+      <tr><td><strong>p-value</strong></td><td>Probability of result by chance</td><td>Feature importance, A/B testing</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>The Bias-Variance Tradeoff</h3>
+
+<div class="callout important">
+  <div class="callout-title">⚖️ The Most Important Concept in ML Evaluation</div>
+  <p><strong>Total Error = Bias² + Variance + Irreducible Noise</strong></p>
+  <ul>
+    <li><strong>High Bias</strong> = Model is too simple → underfitting (misses patterns)</li>
+    <li><strong>High Variance</strong> = Model is too complex → overfitting (memorizes noise)</li>
+    <li><strong>The sweet spot</strong> = Enough complexity to capture patterns, not so much that it memorizes training data</li>
+  </ul>
+</div>
+
+<div class="ascii-diagram">
+<pre>
+  Error
+  │
+  │  \                  Variance
+  │   \    ╱‾‾‾‾‾‾‾
+  │    \  ╱
+  │     \/  ← Sweet Spot (optimal complexity)
+  │     /\
+  │    /  \
+  │   / Bias \
+  │  /        ‾‾‾‾‾‾‾
+  │
+  └──────────────────────
+       Model Complexity →
+      Simple    Complex
+</pre>
+</div>
+
+<h2>Putting It All Together: Linear Regression from Math</h2>
+
+<p>Let's combine all four pillars to derive and implement the most fundamental ML algorithm:</p>
+
+<div class="code-block">
+  <div class="code-header">Python — Linear Regression from Pure Math</div>
+<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Generate sample data</span>
+np.random.seed(<span class="num">42</span>)
+X = <span class="num">2</span> * np.random.rand(<span class="num">100</span>, <span class="num">1</span>)        <span class="cm"># 100 samples, 1 feature</span>
+y = <span class="num">4</span> + <span class="num">3</span> * X + np.random.randn(<span class="num">100</span>, <span class="num">1</span>)  <span class="cm"># y = 4 + 3x + noise</span>
+
+<span class="cm"># === Approach 1: Normal Equation (Linear Algebra) ===</span>
+<span class="cm"># θ = (XᵀX)⁻¹Xᵀy  — closed-form solution</span>
+X_b = np.c_[np.ones((<span class="num">100</span>, <span class="num">1</span>)), X]  <span class="cm"># Add bias column</span>
+theta_exact = np.linalg.inv(X_b.T @ X_b) @ X_b.T @ y
+<span class="fn">print</span>(<span class="str">f"Normal Equation: intercept={theta_exact[0][0]:.2f}, slope={theta_exact[1][0]:.2f}"</span>)
+<span class="cm"># intercept ≈ 4.0, slope ≈ 3.0 ✓</span>
+
+<span class="cm"># === Approach 2: Gradient Descent (Calculus) ===</span>
+<span class="cm"># Loss: MSE = (1/n) Σ(ŷ - y)²</span>
+<span class="cm"># Gradient: ∂Loss/∂θ = (2/n) Xᵀ(Xθ - y)</span>
+
+theta_gd = np.random.randn(<span class="num">2</span>, <span class="num">1</span>)  <span class="cm"># Random initialization</span>
+learning_rate = <span class="num">0.1</span>
+n = <span class="num">100</span>
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>):
+    gradients = (<span class="num">2</span>/n) * X_b.T @ (X_b @ theta_gd - y)
+    theta_gd = theta_gd - learning_rate * gradients
+
+<span class="fn">print</span>(<span class="str">f"Gradient Descent: intercept={theta_gd[0][0]:.2f}, slope={theta_gd[1][0]:.2f}"</span>)
+<span class="cm"># Same result! Both approaches find the same minimum.</span></code></pre>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Quick Reference: Math → ML Mapping</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Math Concept</th><th>ML Application</th></tr></thead>
+      <tbody>
+        <tr><td>Matrix multiplication</td><td>Forward pass in neural networks</td></tr>
+        <tr><td>Gradient (partial derivatives)</td><td>Backpropagation, parameter updates</td></tr>
+        <tr><td>Chain rule</td><td>Computing gradients in deep networks</td></tr>
+        <tr><td>Bayes' theorem</td><td>Naive Bayes, Bayesian optimization</td></tr>
+        <tr><td>Softmax (exponentials)</td><td>Multi-class classification output</td></tr>
+        <tr><td>Cross-entropy (log probability)</td><td>Classification loss function</td></tr>
+        <tr><td>L2 norm</td><td>Regularization, distance metrics</td></tr>
+        <tr><td>Eigenvalues/eigenvectors</td><td>PCA, dimensionality reduction</td></tr>
+        <tr><td>Normal distribution</td><td>Weight init, noise modeling, feature scaling</td></tr>
+        <tr><td>Variance</td><td>Feature selection, bias-variance tradeoff</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 3 — Key Takeaways</h4>
+  <ul>
+    <li><strong>Linear Algebra</strong>: Data lives in matrices. Neural networks are chain of matrix multiplications + activations.</li>
+    <li><strong>Calculus</strong>: Gradient descent is how models learn — follow the slope downhill to minimize error. Chain rule enables backpropagation through deep networks.</li>
+    <li><strong>Probability</strong>: All ML outputs are probabilities. Bayes' theorem is the math of updating beliefs with evidence.</li>
+    <li><strong>Statistics</strong>: Mean, variance, correlation help you understand data. Bias-variance tradeoff is the central tension in modeling.</li>
+    <li>You don't need to prove theorems — you need <strong>intuition</strong> for what the math means and <strong>code skills</strong> to apply it.</li>
+    <li>NumPy handles all the heavy lifting — focus on understanding WHAT you're computing and WHY.</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="ch02-history-evolution.html">
+    <span class="nav-label">← Previous</span>
+    <span class="nav-title">The History & Evolution of AI</span>
+  </a>
+  <a class="next" href="ch04-ml-fundamentals.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">ML Algorithms & Fundamentals</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 3 of 12</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: What is AI, Machine Learning & Deep Learning? — ML Lessons</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a class="nav-brand" href="index.html"><div class="logo">🧠</div> ML Lessons</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="ch01-what-is-ai.html">Ch 1</a></li>
+      <li><a href="ch02-history-evolution.html">Ch 2</a></li>
+      <li><a href="ch03-math-foundations.html">Ch 3</a></li>
+      <li><a href="ch04-ml-fundamentals.html">Ch 4</a></li>
+      <li><a href="ch05-deep-learning.html">Ch 5</a></li>
+      <li><a href="ch06-nlp-llms.html">Ch 6</a></li>
+      <li><a href="ch07-computer-vision.html">Ch 7</a></li>
+      <li><a href="ch08-tools-frameworks.html">Ch 8</a></li>
+      <li><a href="ch09-learning-roadmap.html">Ch 9</a></li>
+      <li><a href="ch10-world-impact.html">Ch 10</a></li>
+      <li><a href="ch11-business-money.html">Ch 11</a></li>
+      <li><a href="ch12-future-of-ai.html">Ch 12</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="chapter-hero">
+  <div class="ch-number">Chapter 01</div>
+  <h1>What is AI, Machine Learning<br>& Deep Learning?</h1>
+  <p class="ch-subtitle">The big picture — clear definitions, real analogies, and understanding how these three pillars of intelligent systems relate to each other.</p>
+</div>
+
+<div class="content">
+
+<h2>The Big Picture: Three Nested Circles</h2>
+
+<p>If you've heard "AI", "Machine Learning", and "Deep Learning" used interchangeably, you're not alone. The media uses them as synonyms, but they're actually three <strong>nested concepts</strong> — each one a subset of the previous.</p>
+
+<div class="diagram">
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                                                                 │
+  │   ARTIFICIAL INTELLIGENCE (largest circle)                      │
+  │   "Any technique that enables computers to mimic human          │
+  │    intelligence" — includes rule-based systems, expert          │
+  │    systems, search algorithms, and more                        │
+  │                                                                 │
+  │   ┌─────────────────────────────────────────────────────┐      │
+  │   │                                                     │      │
+  │   │   MACHINE LEARNING (subset of AI)                   │      │
+  │   │   "Algorithms that learn patterns from data          │      │
+  │   │    without being explicitly programmed"              │      │
+  │   │                                                     │      │
+  │   │   ┌─────────────────────────────────────────┐      │      │
+  │   │   │                                         │      │      │
+  │   │   │   DEEP LEARNING (subset of ML)          │      │      │
+  │   │   │   "Neural networks with many layers      │      │      │
+  │   │   │    that learn hierarchical features"     │      │      │
+  │   │   │                                         │      │      │
+  │   │   │   Examples: GPT, DALL-E, AlphaFold,     │      │      │
+  │   │   │   self-driving cars, voice assistants   │      │      │
+  │   │   │                                         │      │      │
+  │   │   └─────────────────────────────────────────┘      │      │
+  │   │                                                     │      │
+  │   │   Also includes: Decision Trees, SVMs, k-Means,    │      │
+  │   │   Random Forest, Linear Regression, etc.            │      │
+  │   │                                                     │      │
+  │   └─────────────────────────────────────────────────────┘      │
+  │                                                                 │
+  │   Also includes: Expert Systems, Rule Engines, Search,         │
+  │   Planning, Robotics, Knowledge Graphs                         │
+  │                                                                 │
+  └─────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>What is Artificial Intelligence (AI)?</h2>
+
+<div class="concept-card">
+  <h4>Definition</h4>
+  <p><strong>Artificial Intelligence</strong> is the broad field of computer science focused on creating systems capable of performing tasks that normally require human intelligence. This includes reasoning, learning, perception, language understanding, decision-making, and problem-solving.</p>
+</div>
+
+<p>AI isn't just one technology — it's an <strong>umbrella term</strong> that covers everything from a simple chess engine to a system that can write poetry, diagnose cancer, or drive a car.</p>
+
+<h3>Types of AI: Narrow vs. General vs. Super</h3>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-icon">🎯</div>
+    <h4>Narrow AI (ANI)</h4>
+    <p><strong>What we have today.</strong> AI designed for a specific task. Siri, Google Translate, Netflix recommendations, spam filters. Incredibly good at ONE thing, useless at everything else.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🧠</div>
+    <h4>General AI (AGI)</h4>
+    <p><strong>The holy grail.</strong> AI with human-level intelligence that can learn any intellectual task a human can. We haven't achieved this yet. Estimates range from 2030 to 2060 or "never."</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🌌</div>
+    <h4>Super AI (ASI)</h4>
+    <p><strong>Hypothetical.</strong> AI that surpasses all human intelligence combined. If it happens, it would be the most significant event in human history. Heavily debated in philosophy.</p>
+  </div>
+</div>
+
+<div class="analogy">
+  <div class="analogy-title">💡 Analogy: The Cooking Metaphor</div>
+  <p>Think of AI like <strong>cooking</strong>. AI is the entire field of "making food." Machine Learning is a specific cooking technique, like "baking." Deep Learning is a specific type of baking, like "making sourdough bread from scratch." All sourdough is baking, all baking is cooking — but not all cooking involves baking or sourdough.</p>
+</div>
+
+<h3>Traditional AI vs. Modern AI</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Aspect</th><th>Traditional AI (1950s–2000s)</th><th>Modern AI (2010s–Now)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Approach</strong></td><td>Hand-coded rules: "IF temperature > 100, THEN alarm"</td><td>Learn from data: Show 1M examples, model finds patterns</td></tr>
+      <tr><td><strong>Knowledge source</strong></td><td>Human experts encode rules manually</td><td>Algorithms discover rules from data automatically</td></tr>
+      <tr><td><strong>Adaptability</strong></td><td>Breaks when encountering new situations</td><td>Improves with more data and experience</td></tr>
+      <tr><td><strong>Scalability</strong></td><td>Adding new rules becomes exponentially harder</td><td>Adding more data makes the system better</td></tr>
+      <tr><td><strong>Examples</strong></td><td>Chess engines (pre-AlphaZero), spell checkers</td><td>ChatGPT, self-driving cars, protein folding</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>What is Machine Learning (ML)?</h2>
+
+<div class="concept-card">
+  <h4>Definition</h4>
+  <p><strong>Machine Learning</strong> is a subset of AI where algorithms improve their performance on a task through experience (data) without being explicitly programmed for that task. Instead of writing rules, you feed data and let the algorithm <em>discover</em> the rules.</p>
+</div>
+
+<div class="callout note">
+  <div class="callout-title">📌 Arthur Samuel (1959)</div>
+  <p>"Machine Learning is the field of study that gives computers the ability to learn without being explicitly programmed." — This is the foundational definition that still holds true 65+ years later.</p>
+</div>
+
+<h3>The Core Idea: Learning from Examples</h3>
+
+<p>Traditional programming: You write rules → computer follows rules → produces output.</p>
+<p>Machine Learning: You provide data + answers → algorithm finds rules → applies rules to new data.</p>
+
+<div class="diagram">
+  TRADITIONAL PROGRAMMING:
+  ┌──────────┐     ┌──────────────┐     ┌──────────┐
+  │  Rules   │────▶│   Computer   │────▶│  Output  │
+  │  + Data  │     │  (follows    │     │  (Answer)│
+  │          │     │   rules)     │     │          │
+  └──────────┘     └──────────────┘     └──────────┘
+
+  MACHINE LEARNING:
+  ┌──────────┐     ┌──────────────┐     ┌──────────┐
+  │  Data    │────▶│   Algorithm  │────▶│  Rules   │
+  │  +Answers│     │  (learns     │     │  (Model) │
+  │          │     │   patterns)  │     │          │
+  └──────────┘     └──────────────┘     └──────────┘
+</div>
+
+<h3>The Three Types of Machine Learning</h3>
+
+<div class="card-grid">
+  <div class="feature-card">
+    <h4>🏫 Supervised Learning</h4>
+    <p><strong>"Learning with a teacher."</strong> You provide labeled examples (input → correct output), and the algorithm learns the mapping function.</p>
+    <ul>
+      <li><strong>Classification:</strong> Email → Spam or Not Spam</li>
+      <li><strong>Regression:</strong> House features → Price</li>
+    </ul>
+    <p style="margin-top: 12px;"><span class="badge badge-primary">~70% of real-world ML</span></p>
+  </div>
+  <div class="feature-card accent">
+    <h4>🔍 Unsupervised Learning</h4>
+    <p><strong>"Learning without a teacher."</strong> The algorithm finds hidden patterns in data without labeled outputs. You say: "Find structure in this data."</p>
+    <ul>
+      <li><strong>Clustering:</strong> Group customers by behavior</li>
+      <li><strong>Dimensionality Reduction:</strong> Compress 100 features to 10</li>
+    </ul>
+    <p style="margin-top: 12px;"><span class="badge badge-accent">~15-20% of real-world ML</span></p>
+  </div>
+  <div class="feature-card success">
+    <h4>🎮 Reinforcement Learning</h4>
+    <p><strong>"Learning by trial & error."</strong> An agent takes actions in an environment, receives rewards or penalties, and learns the optimal strategy over time.</p>
+    <ul>
+      <li><strong>Games:</strong> AlphaGo, Atari, robotics</li>
+      <li><strong>Real world:</strong> Traffic control, ad bidding</li>
+    </ul>
+    <p style="margin-top: 12px;"><span class="badge badge-success">~5-10% — growing fast</span></p>
+  </div>
+</div>
+
+<h3>Concrete Example: Predicting House Prices</h3>
+
+<p>Let's walk through a complete ML example to make this concrete:</p>
+
+<pre><span class="lang-tag">Python</span>
+<span class="cm"># THE ENTIRE MACHINE LEARNING PROCESS IN 20 LINES</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestRegressor
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_absolute_error
+
+<span class="cm"># Step 1: LOAD DATA (historical examples with answers)</span>
+data = pd.read_csv(<span class="str">'house_prices.csv'</span>)
+<span class="cm"># Features: bedrooms, sqft, location, age, garage_size</span>
+<span class="cm"># Target:   sale_price (this is the "answer")</span>
+
+<span class="cm"># Step 2: SPLIT into training (learn from) and test (evaluate on)</span>
+X = data[[<span class="str">'bedrooms'</span>, <span class="str">'sqft'</span>, <span class="str">'age'</span>, <span class="str">'garage_size'</span>]]
+y = data[<span class="str">'sale_price'</span>]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="num">0.2</span>)
+
+<span class="cm"># Step 3: TRAIN — the algorithm discovers patterns</span>
+model = RandomForestRegressor(n_estimators=<span class="num">100</span>)
+model.fit(X_train, y_train)        <span class="cm"># ← THIS IS WHERE "LEARNING" HAPPENS</span>
+
+<span class="cm"># Step 4: PREDICT — apply learned patterns to new data</span>
+predictions = model.predict(X_test)
+
+<span class="cm"># Step 5: EVALUATE — how good is our model?</span>
+error = mean_absolute_error(y_test, predictions)
+<span class="built">print</span>(<span class="str">f"Average prediction error: ${error:,.0f}"</span>)
+<span class="cm"># Output: "Average prediction error: $23,450"</span></pre>
+
+<div class="callout tip">
+  <div class="callout-title">✅ Key Insight</div>
+  <p>Notice that NOWHERE in this code did we write rules like "if sqft > 2000, price goes up." The algorithm <strong>discovered that relationship itself</strong> by looking at thousands of examples. That's the magic of ML.</p>
+</div>
+
+<h2>What is Deep Learning (DL)?</h2>
+
+<div class="concept-card">
+  <h4>Definition</h4>
+  <p><strong>Deep Learning</strong> is a subset of Machine Learning that uses artificial neural networks with multiple layers (hence "deep") to learn complex patterns from large amounts of data. It's inspired by the human brain's structure — neurons connected in layers that progressively extract higher-level features.</p>
+</div>
+
+<h3>Why "Deep"?</h3>
+
+<p>The word "deep" refers to the number of layers in the neural network. A "shallow" network has 1-2 hidden layers. A "deep" network has dozens to hundreds of layers. More depth = ability to learn more complex, abstract patterns.</p>
+
+<div class="diagram">
+  SHALLOW NEURAL NETWORK:                  DEEP NEURAL NETWORK:
+
+  Input    Hidden    Output               Input   H1   H2   H3  ...  H50  Output
+   (O)─────(O)──────(O)                   (O)───(O)──(O)──(O)──···──(O)───(O)
+   (O)─────(O)──────(O)                   (O)───(O)──(O)──(O)──···──(O)───(O)
+   (O)─────(O)                            (O)───(O)──(O)──(O)──···──(O)───(O)
+   (O)─────(O)                            (O)───(O)──(O)──(O)──···──(O)
+                                          (O)───(O)──(O)──(O)──···──(O)
+
+  2-3 layers                              50-200+ layers
+  Can learn simple patterns               Can learn faces, language, strategy
+  Works with small data                   Needs millions of examples
+  Runs on laptop CPU                      Needs powerful GPUs
+</div>
+
+<h3>What Makes Deep Learning Special?</h3>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-icon">🧩</div>
+    <h4>Automatic Feature Extraction</h4>
+    <p>Traditional ML: You manually engineer features. Deep Learning: The network learns what features matter directly from raw data (pixels, text, audio).</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">📈</div>
+    <h4>Scales with Data</h4>
+    <p>Traditional ML plateaus. Deep Learning just keeps getting better with more data. That's why the data explosion of 2010s triggered the Deep Learning revolution.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🌐</div>
+    <h4>Handles Unstructured Data</h4>
+    <p>Images, audio, video, text, DNA sequences — Deep Learning handles them all. Traditional ML needs structured, tabular data.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🏗️</div>
+    <h4>Transfer Learning</h4>
+    <p>A model trained on 1 billion images can be "fine-tuned" for your specific task with just 100 images. Reuse is built in.</p>
+  </div>
+</div>
+
+<h3>The Deep Learning Revolution: Three Ingredients</h3>
+
+<p>Deep Learning theory existed since the 1980s. So why did it explode after 2012? Three things converged:</p>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-body">
+      <h4>Big Data (Fuel)</h4>
+      <p>The internet generated massive labeled datasets: ImageNet (14M images), Wikipedia, social media, digitized books. Deep networks are data-hungry — they finally had enough food.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-body">
+      <h4>GPU Computing (Engine)</h4>
+      <p>NVIDIA GPUs (designed for video games) turned out to be perfect for the parallel math operations neural networks need. Training went from weeks to hours.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-body">
+      <h4>Algorithmic Breakthroughs (Steering)</h4>
+      <p>Better architectures (ResNet, Transformers), training techniques (dropout, batch normalization, Adam optimizer), and frameworks (PyTorch, TensorFlow) made deep learning practical.</p>
+    </div>
+  </div>
+</div>
+
+<h2>AI vs. ML vs. DL — Complete Comparison</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Dimension</th><th>AI</th><th>Machine Learning</th><th>Deep Learning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scope</strong></td><td>Broadest — any intelligent system</td><td>Learning from data</td><td>Neural networks with many layers</td></tr>
+      <tr><td><strong>Data needed</strong></td><td>Can work with rules (no data)</td><td>Hundreds to millions of examples</td><td>Millions to billions of examples</td></tr>
+      <tr><td><strong>Feature engineering</strong></td><td>Fully manual</td><td>Partially manual (critical)</td><td>Automatic (learns from raw data)</td></tr>
+      <tr><td><strong>Hardware</strong></td><td>Basic CPU</td><td>Standard hardware</td><td>GPUs / TPUs essential</td></tr>
+      <tr><td><strong>Interpretability</strong></td><td>High (rules are explicit)</td><td>Medium (some models are interpretable)</td><td>Low (black box)</td></tr>
+      <tr><td><strong>Best for</strong></td><td>Well-defined logical tasks</td><td>Structured/tabular data</td><td>Images, text, audio, video</td></tr>
+      <tr><td><strong>Training time</strong></td><td>Instant (rule-based)</td><td>Minutes to hours</td><td>Hours to weeks</td></tr>
+      <tr><td><strong>Famous examples</strong></td><td>IBM Deep Blue, Siri, Roomba</td><td>Spam filters, recommendation engines</td><td>ChatGPT, DALL-E, AlphaFold, Tesla FSD</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Related Terms You'll Hear</h2>
+
+<div class="card-grid">
+  <div class="concept-card">
+    <h4>Data Science</h4>
+    <p>Broader than ML — includes statistics, data cleaning, visualization, business analysis. Uses ML as ONE tool among many. A data scientist might use Excel 60% of the time.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Generative AI</h4>
+    <p>AI that creates NEW content: text (ChatGPT), images (Midjourney), code (Copilot), music (Suno), video (Sora). The hottest subfield of DL right now.</p>
+  </div>
+  <div class="concept-card">
+    <h4>MLOps</h4>
+    <p>DevOps for ML — deploying, monitoring, and maintaining ML models in production. 90% of ML models never make it to production. MLOps fixes that.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Computer Vision (CV)</h4>
+    <p>Teaching machines to "see" — image recognition, object detection, video analysis. Almost entirely Deep Learning now.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Natural Language Processing (NLP)</h4>
+    <p>Teaching machines to understand and generate human language. Chatbots, translation, summarization. Dominated by Transformer-based Deep Learning.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Neural Network</h4>
+    <p>The core architecture of Deep Learning — layers of interconnected "neurons" that process information. Inspired by actual brain neurons (loosely).</p>
+  </div>
+</div>
+
+<h2>When to Use What?</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Scenario</th><th>Recommended Approach</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Simple business rules</td><td><strong>Traditional AI</strong> (if/else)</td><td>No data needed; fully interpretable</td></tr>
+      <tr><td>Predict price from features</td><td><strong>ML</strong> (XGBoost, Random Forest)</td><td>Structured data; explainable results</td></tr>
+      <tr><td>Classify images</td><td><strong>Deep Learning</strong> (CNN)</td><td>Raw pixel data; needs feature learning</td></tr>
+      <tr><td>Chatbot / text generation</td><td><strong>Deep Learning</strong> (Transformer)</td><td>Language is complex; needs deep patterns</td></tr>
+      <tr><td>Customer segmentation</td><td><strong>ML</strong> (K-Means, DBSCAN)</td><td>Tabular data; interpretability matters</td></tr>
+      <tr><td>Anomaly detection</td><td><strong>ML</strong> (Isolation Forest) or <strong>DL</strong> (Autoencoder)</td><td>Depends on data type</td></tr>
+      <tr><td>Less than 1000 data points</td><td><strong>Traditional ML</strong></td><td>Deep Learning overfits on small data</td></tr>
+      <tr><td>Millions of images/text</td><td><strong>Deep Learning</strong></td><td>Only DL can leverage this scale</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="takeaway">
+  <h4>📚 Chapter 1 — Key Takeaways</h4>
+  <ul>
+    <li><strong>AI</strong> is the broadest concept — any system that mimics human intelligence</li>
+    <li><strong>ML</strong> is a subset of AI — algorithms that learn from data without explicit rules</li>
+    <li><strong>DL</strong> is a subset of ML — neural networks with many layers that learn hierarchical features</li>
+    <li>The 3 types of ML: <strong>Supervised</strong> (labeled data), <strong>Unsupervised</strong> (find patterns), <strong>Reinforcement</strong> (trial & error)</li>
+    <li>Deep Learning exploded after 2012 because of <strong>Big Data + GPUs + Better Algorithms</strong></li>
+    <li>Use traditional ML for structured/tabular data; use DL for images, text, audio</li>
+    <li>We currently have <strong>Narrow AI</strong> (good at one task); AGI (human-level) doesn't exist yet</li>
+  </ul>
+</div>
+
+<div class="chapter-nav">
+  <a href="index.html">
+    <span class="nav-label">← Home</span>
+    <span class="nav-title">Table of Contents</span>
+  </a>
+  <a class="next" href="ch02-history-evolution.html">
+    <span class="nav-label">Next Chapter →</span>
+    <span class="nav-title">The History & Evolution of AI</span>
+  </a>
+</div>
+
+</div>
+
+<footer class="site-footer">
+  <p>ML Lessons — The Complete AI & Machine Learning Book &bull; Chapter 1 of 12</p>
+</footer>
+
+</body>
+</html>
